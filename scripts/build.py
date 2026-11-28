@@ -79,7 +79,7 @@ def page(title, desc, path, body, wide=False, extra_head="", noindex=False):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <nav><div class="navin"><a class="brand" href="/">{LOGO}FiveV</a>
-<div class="sp"><a href="/#practices">Practices</a><a href="/insights">Insights</a><a class="btn" href="/#contact">Book a briefing</a></div></div></nav>
+<div class="sp"><a href="/#workshop">Services</a><a href="/#results">Results</a><a href="/insights">Insights</a><a href="/#scorecard" style="color:var(--acc);font-weight:600">Free AI scorecard</a><a class="btn" href="/#contact">Book a briefing</a></div></div></nav>
 <main{' class="wide"' if wide else ''}>
 {body}
 </main>
