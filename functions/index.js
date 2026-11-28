@@ -2,13 +2,14 @@
 // existing Hostinger mailbox. The mailbox password lives in Google Secret
 // Manager as SMTP_PASS and is never stored in this repository.
 const { onRequest } = require("firebase-functions/v2/https");
-const { defineSecret, defineString } = require("firebase-functions/params");
+const { defineSecret } = require("firebase-functions/params");
 const logger = require("firebase-functions/logger");
 const nodemailer = require("nodemailer");
 
 const SMTP_PASS = defineSecret("SMTP_PASS");
-const SMTP_USER = defineString("SMTP_USER", { default: "support@fivev.io" });
-const MAIL_TO = defineString("MAIL_TO", { default: "support@fivev.io" });
+// Mailbox that sends the email, and where form messages are delivered.
+const SMTP_USER = "support@fivev.io";
+const MAIL_TO = "support@fivev.io";
 
 const ALLOWED_ORIGINS = new Set([
   "https://fivev.io",
@@ -62,13 +63,13 @@ exports.contact = onRequest(
       host: "smtp.hostinger.com",
       port: 465,
       secure: true,
-      auth: { user: SMTP_USER.value(), pass: SMTP_PASS.value() },
+      auth: { user: SMTP_USER, pass: SMTP_PASS.value() },
     });
 
     try {
       await transport.sendMail({
-        from: `"FiveV website" <${SMTP_USER.value()}>`,
-        to: MAIL_TO.value(),
+        from: `"FiveV website" <${SMTP_USER}>`,
+        to: MAIL_TO,
         replyTo: `"${name.replace(/"/g, "")}" <${email}>`,
         subject: `Briefing request: ${company} (${practice})`,
         text: [

@@ -28,7 +28,7 @@ In the [Google Cloud console](https://console.cloud.google.com/security/secret-m
 - Name: `SMTP_PASS`
 - Value: the password of the **support@fivev.io** mailbox in Hostinger
 
-The password never goes into GitHub. To send from or to a different address, change `SMTP_USER` / `MAIL_TO` defaults in `functions/index.js`.
+The password never goes into GitHub. To send from or to a different address, change `SMTP_USER` / `MAIL_TO` at the top of `functions/index.js`.
 
 ### 3. Keyless deploy access for GitHub
 Service account keys are blocked by the organisation policy, so GitHub signs in with Workload Identity Federation instead.
