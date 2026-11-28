@@ -30,15 +30,33 @@ In the [Google Cloud console](https://console.cloud.google.com/security/secret-m
 
 The password never goes into GitHub. To send from or to a different address, change `SMTP_USER` / `MAIL_TO` defaults in `functions/index.js`.
 
-### 3. Deploy key for GitHub
-In the Google Cloud console for `fivev-web`, go to **IAM & Admin → Service accounts → Create service account**, name it `github-deploy`, and grant:
-- Editor
-- Cloud Functions Admin
-- Cloud Run Admin
-- Secret Manager Admin
-- Service Account User
+### 3. Keyless deploy access for GitHub
+Service account keys are blocked by the organisation policy, so GitHub signs in with Workload Identity Federation instead.
 
-Then open the account → **Keys → Add key → JSON**. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**, name it `FIREBASE_SERVICE_ACCOUNT`, and paste the whole JSON file. Delete the downloaded file afterwards.
+1. Google Cloud console (project `fivev-web`) → **IAM & Admin → Service accounts → Create service account** named `github-deploy`, with roles: Editor, Cloud Functions Admin, Cloud Run Admin, Secret Manager Admin, Service Account User. Do not create a key.
+2. Open **Cloud Shell** (the `>_` icon at the top right) and run:
+
+```bash
+PROJECT_ID=fivev-web
+REPO=pmishra5v/fivev-web
+gcloud config set project $PROJECT_ID
+PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
+gcloud services enable iamcredentials.googleapis.com sts.googleapis.com
+gcloud iam workload-identity-pools create github --location=global --display-name="GitHub Actions"
+gcloud iam workload-identity-pools providers create-oidc fivev-web --location=global \
+  --workload-identity-pool=github --display-name="fivev-web repo" \
+  --issuer-uri="https://token.actions.githubusercontent.com" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
+  --attribute-condition="assertion.repository=='$REPO'"
+gcloud iam service-accounts add-iam-policy-binding github-deploy@$PROJECT_ID.iam.gserviceaccount.com \
+  --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/attribute.repository/$REPO"
+echo "projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/providers/fivev-web"
+```
+
+3. Copy the last line it prints. In GitHub → **Settings → Secrets and variables → Actions → Variables → New repository variable**, name it `GCP_WIF_PROVIDER` and paste the value.
+
+Only this repository can use the access: the provider refuses tokens from any other repo.
 
 ### 4. First deploy
 GitHub → **Actions → Deploy to Firebase → Run workflow**. When it finishes, the site is live at `https://fivev-web.web.app`.
