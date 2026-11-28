@@ -54,4 +54,4 @@ jobs:
           service_account: github-deploy@fivev-web.iam.gserviceaccount.com
 
       - name: Deploy hosting and functions
-        run: npx --yes firebase-tools@15.37.0 deploy --only hosting,functions --project fivev-web --non-interactive --force
+        run: npx --yes firebase-tools@15.37.0 deploy --only hosting,functions --project fivev-web --non-interactive --force --debug
