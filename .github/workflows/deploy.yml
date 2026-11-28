@@ -46,11 +46,11 @@ jobs:
         working-directory: functions
 
       # Keyless sign-in (Workload Identity Federation): no service account key is stored.
-      # GCP_WIF_PROVIDER is a repository variable set once from Cloud Shell (see README).
+      # Provider created once with gcloud (see README); only this repo is accepted.
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          workload_identity_provider: projects/99188924363/locations/global/workloadIdentityPools/github/providers/fivev-web
           service_account: github-deploy@fivev-web.iam.gserviceaccount.com
 
       - name: Deploy hosting and functions
