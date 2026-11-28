@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiveV | AI Strategy, Enablement & Governance</title>
+<meta name="description" content="Most companies should fund three AI projects, not thirty. Senior-led AI strategy, enablement and governance that gets the right few into production, under control.">
+<link rel="canonical" href="https://fivev.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fivev.io/">
+<meta property="og:title" content="FiveV | Fund three AI projects, not thirty">
+<meta property="og:description" content="Senior-led AI strategy, enablement and governance. Pick the few AI bets that pay, get them into production, and govern them before the board asks.">
+<meta property="og:image" content="https://fivev.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, senior, opinionated: a board briefing with a point of view
+   IDEA   the decision memo: one stance, one exhibit, evidence, the ask
+   PICTURE the AI portfolio map (fund three, park nine), then a live readiness scorecard as the working proof
+   COLOUR white, ink #121212, FiveV brand blue #2563eb for decisions, slate #2e6f8e support, pale #e3ecf0 panels; night #10191e
+   TYPE   Source Serif 4 600 headlines + Inter text
+   LAYOUT stance full width, exhibit beneath; scorecard with sticky result; ruled panels; phone stacks title, exhibit, CTA */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#4a535a,#a9b6be);--rule:light-dark(#d4dde2,#283544);--panel:light-dark(#e8eefb,#162233);--red:light-dark(#2563eb,#6d9cff);--slate:light-dark(#2e6f8e,#7fb6d1);--dot:light-dark(#9aaab3,#56707d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,62px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.tint{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
+.navin{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo{height:32px;width:auto}
+.tab{display:inline-block;width:14px;height:22px;background:var(--red)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;border-radius:2px;cursor:pointer;font-family:inherit;text-align:center}
+.btn:hover{filter:brightness(.92)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:64ch;margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.exhibit{margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.exhead{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.exhead b{color:var(--ink);font-weight:600}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.verdict{border-left:1px solid var(--rule);padding:18px 0 18px 22px;display:flex;flex-direction:column;gap:14px}
+.verdict h3{font-size:19px}
+.pick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.pick i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.pick small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute)}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.sechead p{color:var(--mute);font-size:17px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.cols3>*{padding:24px 26px 26px 0}
+.cols3>*+*{border-left:1px solid var(--rule);padding-left:26px}
+.sym .q{font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.3;margin-bottom:10px}
+.sym p{color:var(--mute);font-size:15px}
+.sym b{color:var(--ink);font-weight:600}
+.score{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(24px,4vw,56px);align-items:start}
+.qs{border-top:2px solid var(--ink)}
+.qgrp{font-size:14px;font-weight:600;color:var(--slate);padding:16px 0 4px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.qrow p{font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--dot);border-radius:2px;overflow:hidden}
+.seg button{font:600 14px Inter,sans-serif;min-height:40px;min-width:62px;padding:0 10px;border:0;background:var(--bg);color:var(--mute);cursor:pointer}
+.seg button+button{border-left:1px solid var(--dot)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.res{position:sticky;top:84px;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--red);padding:22px}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:56px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.big small{font-size:20px;color:var(--mute);font-weight:500}
+.stage{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600;margin-top:6px}
+.bars{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.trk{height:10px;background:var(--panel);border-radius:2px;overflow:hidden}
+.trk i{display:block;height:100%;background:var(--slate);transition:width .3s}
+.bar.low .trk i{background:var(--red)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec{font-size:15px;padding-top:14px;border-top:1px solid var(--rule)}
+.rec b{display:block;margin-bottom:4px}
+.res .btn{width:100%;margin-top:16px}
+.reset{margin-top:10px;background:none;border:0;color:var(--mute);font:14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.filter{border-top:2px solid var(--ink)}
+.ftest{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 32px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.fc{width:var(--w);min-width:132px;background:var(--panel);border-left:4px solid var(--slate);padding:8px 12px;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.fc.on{background:var(--red);border-color:var(--red);color:#fff}
+.fc b{font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1}
+.fc span{font-size:14px}
+.fc.on span{color:#fff}
+.ftest p{font-size:15px;color:var(--mute)}
+.ftest p strong{display:block;color:var(--ink);font-weight:600}
+.wkopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.wkopts>div{border:1px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:10px}
+.wkopts h3{font-size:20px}
+.wkopts p{color:var(--mute);font-size:15px}
+.offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.offer .b{color:var(--mute);font-size:17px;margin-top:14px}
+.terms{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+.terms span{border:1px solid var(--ink);padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.weeks{border-top:2px solid var(--ink)}
+.wk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.wk b{color:var(--red);font-weight:600;white-space:nowrap}
+.wk p{font-size:15px;color:var(--mute)}
+.wk p strong{color:var(--ink);display:block;font-weight:600}
+.prac{display:flex;flex-direction:column;gap:12px}
+.prac ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.prac li{padding-left:18px;position:relative}
+.prac li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--red)}
+.meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.meta b{color:var(--ink);white-space:nowrap}
+.frac{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--rule);padding:22px 26px}
+.frac p{color:var(--mute);margin-top:6px;max-width:72ch}
+.case{display:flex;flex-direction:column;gap:12px}
+.case .tag{font-size:14px;color:var(--slate);font-weight:600}
+.case .n{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,4vw,46px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.case .n em{font-style:normal;color:var(--red)}
+.case dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.case dt{font-weight:600}
+.case dd{margin:0;color:var(--mute)}
+.seat{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);font-size:15px}
+.seat div{padding:14px 20px 0 0}
+.seat div+div{border-left:1px solid var(--rule);padding-left:20px}
+.seat span{display:block;color:var(--mute);font-size:14px}
+.gov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.gov p.b{color:var(--mute);font-size:17px;margin-top:14px}
+.ladder{border-top:2px solid var(--ink)}
+.rung{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:center}
+.lvl{font-weight:600;font-size:14px;padding:5px 10px;text-align:center;border-radius:2px;white-space:nowrap}
+.l1{background:color-mix(in srgb,var(--slate) 16%,transparent);color:var(--slate)}
+.l2{background:color-mix(in srgb,var(--slate) 34%,transparent);color:var(--ink)}
+.l3{background:var(--red);color:#fff}
+.rung p{font-size:15px}
+.rung small{display:block;color:var(--mute);font-size:13px}
+.std{margin-top:18px;font-size:14px;color:var(--mute)}
+.faq{border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+summary{cursor:pointer;font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--red);font-family:Inter,sans-serif;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:75ch}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.contact .b{color:var(--mute);font-size:17px;margin-top:14px}
+.expect{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.expect li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.expect b{color:var(--red);white-space:nowrap}
+form{display:flex;flex-direction:column;gap:14px;background:var(--bg);border:1px solid var(--rule);padding:24px}
+label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+input,textarea,select{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--dot);background:var(--bg);color:var(--ink);border-radius:2px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sent{font-size:15px;color:var(--slate);min-height:1.4em}
+footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
+.foot{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:24px}
+.foot p,.foot a{color:var(--mute);font-size:14px;text-decoration:none}
+.foot a:hover{color:var(--ink)}
+.foot h4{margin:0 0 10px;font-size:14px}
+.foot .col{display:flex;flex-direction:column;gap:6px}
+.copy{max-width:1240px;margin:22px auto 0;font-size:13px;color:var(--mute)}
+@keyframes pulse{0%{r:9;opacity:.5}100%{r:22;opacity:0}}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@media(max-width:900px){.exhibit,.score,.offer,.sechead,.gov,.contact{grid-template-columns:minmax(0,1fr)}.verdict{border-left:0;border-top:1px solid var(--rule);padding-left:0}.cols3{grid-template-columns:minmax(0,1fr)}.cols3>*,.cols3>*+*{border-left:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.res{position:static}.wkopts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}nav .btn{margin-left:auto;padding:0 14px}.fig{min-height:320px}.qrow{grid-template-columns:minmax(0,1fr)}.frac{grid-template-columns:minmax(0,1fr)}.seat{grid-template-columns:minmax(0,1fr)}.seat div+div{border-left:0;padding-left:0}.row2{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.rung,.wk{grid-template-columns:minmax(0,1fr);gap:6px}.lvl{justify-self:start}.ftest{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.trk i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+<a class="brand" href="#top"><img class="logo" src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a>
+<div class="links"><a href="#scorecard">Scorecard</a><a href="#workshop">Workshops</a><a href="#sprint">Sprint</a><a href="#practices">Practices</a><a href="#results">Results</a><a href="#governance">Governance</a><a href="/insights">Insights</a></div>
+<a class="btn" href="#contact">Book a briefing</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<h1>Most companies should fund three AI projects, not thirty.</h1>
+<p class="lead">FiveV helps leadership teams pick the few AI bets that pay, get them into production, and govern them before the board asks. Every engagement is led by an operator who has held the Chief Data &amp; AI Officer seat.</p>
+<div class="cta"><a class="btn" href="#scorecard">Take the 5-minute AI scorecard</a><a class="btn ghost" href="#contact">Book a 30-minute briefing</a></div>
+<div class="exhibit" aria-label="Example AI opportunity map">
+<div class="exhead"><span><b>Exhibit 1.</b> Twelve AI ideas, placed by value and readiness</span><span>Illustrative client portfolio</span></div>
+<div class="fig"><svg id="map" role="img" aria-label="Scatter of twelve AI use cases by business value and readiness; three in the top right are marked fund now"></svg></div>
+<div class="verdict">
+<h3>The call: fund three, park nine</h3>
+<div class="pick"><i>1</i><div>Order and pricing exceptions agent<small>High value, data ready, clear owner</small></div></div>
+<div class="pick"><i>2</i><div>Customer churn early warning<small>Existing data, measurable within one quarter</small></div></div>
+<div class="pick"><i>3</i><div>Executive analytics assistant<small>Low risk, fast adoption, builds AI literacy</small></div></div>
+<p class="note">The other nine wait for better data, a clear owner or lower risk. Saying no is half the value.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="sechead"><h2>If this sounds familiar, you're the reason FiveV exists</h2><p>These are the three situations that bring leadership teams to FiveV. Most have at least two.</p></div>
+<div class="cols3">
+<div class="sym"><p class="q">“We've run a dozen AI pilots. None of them are in production.”</p><p><b>Pilot sprawl.</b> Budget spread thin, no owners, no measures. The fix is fewer, better-chosen bets with a path to production from day one.</p></div>
+<div class="sym"><p class="q">“The board keeps asking how we control AI. We don't have a good answer.”</p><p><b>Governance gap.</b> AI in use with no inventory, policy or approval points. The fix is controls sized to risk, not a 60-page policy nobody reads.</p></div>
+<div class="sym"><p class="q">“Every vendor says their platform is the answer.”</p><p><b>Vendor noise.</b> Decisions driven by demos. The fix is an independent view with no commissions, often pointing to tools you already own.</p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="scorecard"><div class="wrap">
+<div class="sechead"><h2>AI readiness scorecard</h2><p>Ten questions, five minutes. See where you stand on strategy, enablement and governance, and which gap to close first. Example answers are filled in; change any of them.</p></div>
+<div class="score">
+<div class="qs" id="qs"></div>
+<aside class="res" aria-live="polite">
+<div class="big" id="tot">0<small> / 20</small></div>
+<div class="stage" id="stage"></div>
+<div class="bars" id="bars"></div>
+<div class="rec" id="rec"></div>
+<a class="btn" href="#contact" id="recBtn">Discuss your result</a>
+<button class="reset" type="button" id="reset">Clear answers</button>
+</aside>
+</div>
+</div></section>
+
+<section class="band" id="workshop"><div class="wrap">
+<div class="sechead"><h2>The AI Bets Workshop: thirty ideas in, three out</h2><p>Half a day with your leadership team. Bring every AI idea, pilot and vendor pitch on the table. Each one has to pass four tests, and most don't. You leave with the three worth funding and a reason for every no.</p></div>
+<div class="filter">
+<div class="ftest"><div class="fc" style="--w:100%"><b>30</b><span>ideas on the table</span></div><p><strong>Before the session</strong>Every idea, pilot and vendor proposal, collected in one list</p></div>
+<div class="ftest"><div class="fc" style="--w:67%"><b>20</b><span>pass</span></div><p><strong>Test 1. Is this the real problem?</strong>Trace the idea back to the number it should move. Many ideas treat a symptom, so fix the cause instead.</p></div>
+<div class="ftest"><div class="fc" style="--w:38%"><b>12</b><span>pass</span></div><p><strong>Test 2. Would something simpler work?</strong>Remove the step, change the rule or connect two systems first. AI only earns a place where judgement meets volume.</p></div>
+<div class="ftest"><div class="fc" style="--w:19%"><b>6</b><span>pass</span></div><p><strong>Test 3. Are the data and an owner ready?</strong>One named owner, data you can reach this quarter, and people who will actually use it.</p></div>
+<div class="ftest"><div class="fc on" style="--w:10%"><b>3</b><span>funded</span></div><p><strong>Test 4. Can we control it and stop it?</strong>A risk tier, who checks the AI's work, the one number that proves it in 90 days, and the result that would make you stop.</p></div>
+</div>
+<p class="note" style="margin-top:10px">Counts are illustrative. Each funded bet leaves with a one-page charter: problem, fix, owner, measure, risk tier and stop condition.</p>
+<div class="wkopts">
+<div><h3>AI Bets Workshop</h3><p>Leadership team, half a day, on site or remote. The fastest way to stop pilot sprawl.</p><div class="meta"><span>Format</span><b>Half day, fixed fee</b></div></div>
+<div><h3>Work Before AI teardown</h3><p>For one funded bet: walk the work as it really runs with the people who do it, remove the steps that shouldn't exist, then decide where AI helps and who checks it.</p><div class="meta"><span>Format</span><b>One day per process</b></div></div>
+<div><h3>AI for the board</h3><p>A briefing for directors on AI value, risk and the questions to ask management, built around your company's own AI portfolio.</p><div class="meta"><span>Format</span><b>90 minutes</b></div></div>
+</div>
+</div></section>
+
+<section class="band tint" id="sprint"><div class="wrap offer">
+<div>
+<h2>Start here: the AI Priorities Sprint</h2>
+<p class="b">A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI bets to fund, which to stop, and what controls they need.</p>
+<div class="terms"><span>3 weeks</span><span>Fixed fee</span><span>Led by the principal</span></div>
+<a class="btn" href="#contact">Ask about a sprint</a>
+</div>
+<div class="weeks">
+<div class="wk"><b>Week 1</b><p><strong>Collect every idea</strong>Executive interviews, a review of current pilots and vendor proposals, and a check of the data behind them.</p></div>
+<div class="wk"><b>Week 2</b><p><strong>Score and decide</strong>Each idea scored on value, data readiness and risk, then plotted on the opportunity map. ROI cases for the top three.</p></div>
+<div class="wk"><b>Week 3</b><p><strong>Commit</strong>A 12-month roadmap, owners and success measures for the funded three, the governance tier for each, and a board-ready readout.</p></div>
+<div class="wk"><b>You keep</b><p><strong>The opportunity map, ROI cases, roadmap and governance starter kit</strong>Yours to use whether or not FiveV stays on.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="practices"><div class="wrap">
+<div class="sechead"><h2>After the sprint: three practices</h2><p>Each one picks up where the sprint leaves off. Use one, two or all three.</p></div>
+<div class="cols3">
+<article class="prac"><h3>AI Strategy</h3><ul><li>Portfolio reviews as new ideas and vendors arrive</li><li>Data and platform readiness</li><li>Investment cases for the executive committee</li></ul><div class="meta"><span>Quarterly or project</span><b>4–6 weeks</b></div></article>
+<article class="prac"><h3>AI Enablement</h3><ul><li>First use case from pilot to production, measured against one KPI</li><li>AI operating model: roles, intake, funding, delivery</li><li>Leadership AI literacy built on your own data</li></ul><div class="meta"><span>Proof of value</span><b>8–12 weeks</b></div></article>
+<article class="prac"><h3>AI Governance</h3><ul><li>Policy and acceptable-use standards people follow</li><li>Inventory of AI systems and agents, tiered by risk</li><li>Approval points, monitoring and board reporting</li></ul><div class="meta"><span>Governance foundation</span><b>4–6 weeks</b></div></article>
+</div>
+<div class="frac" style="background:var(--bg)"><div><h3>Fractional Chief AI Officer</h3><p>Senior AI leadership without a full-time hire: a set number of days each month to own the roadmap, steer delivery, chair AI governance and brief the board.</p></div><a class="btn ghost" href="#contact">Discuss a retainer</a></div>
+</div></section>
+
+<section class="band tint" id="results"><div class="wrap">
+<div class="sechead"><h2>The experience behind the advice</h2><p>Results from programmes the principal has led as a data and AI executive. Clients are not named; details are shared under NDA on request.</p></div>
+<div class="cols3">
+<article class="case"><span class="tag">Revenue growth</span><div class="n">$100M<em>+</em></div><dl><dt>Situation</dt><dd>Large volumes of customer and commerce data, little of it driving decisions.</dd><dt>What was done</dt><dd>Analytics and AI programmes aimed at pricing, customers and growth, each tied to a revenue owner.</dd><dt>Result</dt><dd>More than $100M in revenue opportunities identified across initiatives.</dd></dl></article>
+<article class="case"><span class="tag">Mergers and acquisitions</span><div class="n">Multi<em>-</em>million</div><dl><dt>Situation</dt><dd>Acquired businesses on separate systems, with no shared view of customers or performance.</dd><dt>What was done</dt><dd>Data integration and a unified analytics layer across the combined company.</dd><dt>Result</dt><dd>Multi-million-dollar value from integration and the decisions it made possible.</dd></dl></article>
+<article class="case"><span class="tag">Scaling AI</span><div class="n">Pilot<em>→</em>scale</div><dl><dt>Situation</dt><dd>Promising experiments that never became part of how the business ran.</dd><dt>What was done</dt><dd>Built and led global teams of data engineers, scientists and AI platform engineers; moved ML, GenAI and early agentic systems into production.</dd><dt>Result</dt><dd>Faster enterprise adoption of AI and measurable operating cost savings.</dd></dl></article>
+</div>
+<div class="seat">
+<div><span>Seat held</span><b>Chief Data &amp; AI Officer</b></div>
+<div><span>Experience</span>20+ years in enterprise data, analytics and AI</div>
+<div><span>Industries</span>Commerce, distribution, manufacturing, retail, media and telecom</div>
+</div>
+</div></section>
+
+<section class="band" id="governance"><div class="wrap gov">
+<div>
+<h2>Governance sized to the risk, not to the paperwork</h2>
+<p class="b">Most AI governance either blocks everything or controls nothing. FiveV tiers each AI system by what it can affect, then applies just enough control. Low-risk tools move fast, and high-risk agents get human approval built in.</p>
+<p class="std">Aligned with the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act.</p>
+</div>
+<div class="ladder">
+<div class="rung"><span class="lvl l1">Tier 1</span><p>Assistants and internal analytics<small>Acceptable-use policy, usage logging, light review</small></p></div>
+<div class="rung"><span class="lvl l2">Tier 2</span><p>Customer-facing content and recommendations<small>Testing before launch, quality monitoring, named owner</small></p></div>
+<div class="rung"><span class="lvl l3">Tier 3</span><p>Agents that act on money, customers or compliance<small>Human approval points, audit trail, kill switch, board reporting</small></p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="faq"><div class="wrap">
+<div class="sechead"><h2>Questions leaders ask first</h2><p>Straight answers before you book anything.</p></div>
+<div class="faq">
+<details open><summary>Why a senior-led practice instead of a large firm?</summary><p>You work directly with the principal from the first call to the final readout. No handoffs to junior staff and no platform to sell. When delivery needs more hands, FiveV brings in vetted specialists under the same leadership.</p></details>
+<details><summary>Do you recommend specific vendors?</summary><p>No commissions and no partnerships to protect. Choices are made against your requirements, and often the right answer is a platform you already own.</p></details>
+<details><summary>How is pricing set?</summary><p>The AI Priorities Sprint and governance foundations are fixed-fee, agreed before work starts. The fractional Chief AI Officer retainer is a fixed monthly fee for a set number of days.</p></details>
+<details><summary>Do you build the AI systems yourself?</summary><p>FiveV designs them, oversees delivery and makes sure they reach production with the right controls. Build work is done with your team or a delivery partner you approve.</p></details>
+</div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+<div>
+<h2>Start with a 30-minute AI briefing</h2>
+<p class="b">Bring your AI ideas, stalled pilots or board questions, and your scorecard result if you have one. You'll leave knowing where to focus first, whether or not you engage FiveV.</p>
+<ul class="expect"><li><b>Day 1</b>Reply within one business day</li><li><b>30 min</b>Briefing with the principal, no sales team</li><li><b>Week 1</b>A written proposal with fixed scope and fee, if it's a fit</li></ul>
+</div>
+<form id="f" novalidate style="position:relative">
+<div class="row2"><label for="nm">Full name<input id="nm" name="name" autocomplete="name" required></label><label for="em">Work email<input id="em" name="email" type="email" autocomplete="email" required></label></div>
+<div class="row2"><label for="co">Company<input id="co" name="company" autocomplete="organization" required></label><label for="pr">Interested in<select id="pr" name="practice"><option>AI Bets Workshop</option><option>AI Priorities Sprint</option><option>AI Strategy</option><option>AI Enablement</option><option>AI Governance</option><option>Fractional Chief AI Officer</option><option>Not sure yet</option></select></label></div>
+<label for="msg">What AI priority would you like to discuss?<textarea id="msg" name="message" maxlength="5000" required></textarea></label>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="web">Website<input id="web" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Request a briefing</button>
+<p class="sent" id="sent" aria-live="polite"></p>
+</form>
+</div></section>
+
+<footer>
+<div class="foot">
+<div class="col"><a class="brand" href="#top" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a><p>Senior-led AI strategy, enablement and governance. Fund the few AI bets that pay, get them into production, and keep them under control.</p></div>
+<div class="col"><h4>Work with FiveV</h4><a href="#scorecard">AI readiness scorecard</a><a href="#workshop">AI Bets Workshop</a><a href="#sprint">AI Priorities Sprint</a><a href="#practices">Practices</a><a href="#practices">Fractional Chief AI Officer</a></div>
+<div class="col"><h4>Company</h4><a href="/insights">Insights</a><a href="/civicreport/sms">CivicReport SMS</a><a href="#contact">Contact</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
+</div>
+<p class="copy">© 2026 FiveV. All rights reserved.</p>
+</footer>
+
+<script>
+{
+const s=document.getElementById('map');
+const pts=[["Order and pricing exceptions agent",.86,.80,1],["Customer churn early warning",.74,.70,2],["Executive analytics assistant",.62,.86,3],["Demand forecasting rebuild",.80,.38,0],["Contract review copilot",.52,.47,0],["Supplier risk monitoring",.58,.26,0],["Marketing content generation",.34,.72,0],["HR policy chatbot",.20,.78,0],["Autonomous procurement agent",.70,.12,0],["Product data harmonization",.45,.62,0],["Field service scheduling",.40,.32,0],["Invoice matching agent",.28,.53,0]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,sm=W<520;const m={l:sm?28:44,r:16,t:20,b:44};const x=v=>m.l+v*(W-m.l-m.r),y=v=>H-m.b-v*(H-m.t-m.b);
+let o=`<rect x="${x(.5)}" y="${y(1)}" width="${x(1)-x(.5)}" height="${y(.5)-y(1)}" fill="var(--red)" opacity=".07"/><line x1="${x(.5)}" x2="${x(.5)}" y1="${y(0)}" y2="${y(1)}" stroke="var(--rule)" stroke-dasharray="4 4"/><line x1="${x(0)}" x2="${x(1)}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--rule)" stroke-dasharray="4 4"/><line x1="${x(0)}" x2="${x(1)}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/><line x1="${x(0)}" x2="${x(0)}" y1="${y(0)}" y2="${y(1)}" stroke="var(--ink)"/>`;
+o+=`<text x="${x(1)}" y="${H-12}" text-anchor="end">Data and organisational readiness →</text><text transform="translate(${sm?14:16} ${y(.5)}) rotate(-90)" text-anchor="middle">Business value →</text><text x="${x(1)-8}" y="${y(1)+18}" text-anchor="end" style="fill:var(--red);font-weight:600">Fund now</text><text x="${x(0)+10}" y="${y(1)+18}">Prepare first</text><text x="${x(1)-8}" y="${y(0)-10}" text-anchor="end">Quick wins</text><text x="${x(0)+10}" y="${y(0)-10}">Park</text>`;
+pts.forEach(([n,v,r,k])=>{const cx=x(r),cy=y(v);if(k){o+=`<circle class="pulse" cx="${cx}" cy="${cy}" r="9" fill="var(--red)"/><circle cx="${cx}" cy="${cy}" r="12" fill="var(--red)"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:600">${k}</text>`}else{o+=`<circle cx="${cx}" cy="${cy}" r="6" fill="var(--dot)"/>`;if(!sm){const rt=r<.7;o+=`<text x="${cx+(rt?11:-11)}" y="${cy+4}" text-anchor="${rt?'start':'end'}" style="font-size:12px">${n}</text>`}}});
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const Q=[["Strategy","We have a single, ranked list of AI use cases with named business owners.",1],["Strategy","Every funded AI initiative has a measurable business target, not just a demo.",1],["Strategy","We know which AI ideas we are deliberately not funding, and why.",0],["Strategy","AI priorities are reviewed by the executive team at least quarterly.",1],["Enablement","At least one AI use case is in production and used every week.",1],["Enablement","The data behind our top AI ideas is accessible, trusted and documented.",0],["Enablement","Roles for AI delivery (owner, builder, approver) are clearly defined.",1],["Governance","We keep an inventory of AI tools and agents in use, including vendor AI.",0],["Governance","Higher-risk AI uses need human approval before they act.",1],["Governance","The board receives regular reporting on AI risk and value.",0]];
+const L=["No","Partly","Yes"],A=Q.map(q=>q[2]);
+const qs=document.getElementById('qs');let last='';
+qs.innerHTML=Q.map((q,i)=>{const h=q[0]!==last?`<div class="qgrp">${q[0]}</div>`:'';last=q[0];return h+`<div class="qrow"><p>${i+1}. ${q[1]}</p><div class="seg" role="group" aria-label="Answer to question ${i+1}">${L.map((l,v)=>`<button type="button" id="q${i}v${v}" data-i="${i}" data-v="${v}">${l}</button>`).join('')}</div></div>`}).join('');
+const REC={Strategy:["Start with the AI Priorities Sprint","Your biggest gap is choosing. Three weeks to a funded shortlist and a roadmap.","AI Priorities Sprint"],Enablement:["Start with AI Enablement","You know what you want; getting it into production is the gap. Take one use case to production against one KPI.","AI Enablement"],Governance:["Start with AI Governance","AI is in use faster than it is controlled. Build the inventory, risk tiers and board reporting first.","AI Governance"]};
+const render=()=>{document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',A[+b.dataset.i]===+b.dataset.v));
+const tot=A.reduce((a,b)=>a+(b<0?0:b),0),done=A.filter(a=>a>=0).length;
+const dims=["Strategy","Enablement","Governance"].map(d=>{const idx=Q.map((q,i)=>q[0]===d?i:-1).filter(i=>i>=0);const sc=idx.reduce((a,i)=>a+Math.max(A[i],0),0),mx=idx.length*2;return[d,sc,mx,sc/mx]});
+const low=dims.slice().sort((a,b)=>a[3]-b[3])[0][0];
+document.getElementById('tot').innerHTML=`${tot}<small> / 20</small>`;
+document.getElementById('stage').textContent=done<10?`${done} of 10 answered`:tot<=7?"Exploring: ideas, few decisions":tot<=14?"Piloting: activity without scale":"Scaling: ready to expand with control";
+document.getElementById('bars').innerHTML=dims.map(([d,sc,mx,p])=>`<div class="bar${d===low&&done?' low':''}"><span>${d}</span><div class="trk"><i style="width:${Math.round(p*100)}%"></i></div><span>${sc}/${mx}</span></div>`).join('');
+const r=REC[low];document.getElementById('rec').innerHTML=done?`<b>${r[0]}</b>${r[1]}`:'<b>Answer the questions</b>Your weakest area and the right first step appear here.';
+document.getElementById('recBtn').dataset.p=r[2]};
+qs.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;A[+b.dataset.i]=+b.dataset.v;render()});
+document.getElementById('reset').addEventListener('click',()=>{A.fill(-1);render()});
+document.getElementById('recBtn').addEventListener('click',e=>{const p=e.currentTarget.dataset.p,sel=document.getElementById('pr');if(p)sel.value=p;const t=+document.getElementById('tot').textContent.split('/')[0]||0;const m=document.getElementById('msg');if(!m.value)m.value=`My AI readiness scorecard came out at ${parseInt(document.getElementById('tot').textContent)}/20. I'd like to talk about ${p}.`});
+render();
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,out=document.getElementById('sent');if(!f.checkValidity()){out.textContent='Please fill in your name, work email, company and priority.';return}const btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent='Sending…';
+fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+.then(r=>r.json().catch(()=>({ok:false})).then(j=>({r,j})))
+.then(({r,j})=>{if(r.ok&&j.ok){out.textContent='Thank you. Your request is in, and you will hear back within one business day.';f.reset()}else{out.textContent=j.error||'Something went wrong. Please email support@fivev.io.'}})
+.catch(()=>{out.textContent='Something went wrong. Please email support@fivev.io.'})
+.finally(()=>{btn.disabled=false})});
+}
+</script>
+</body>
+</html>

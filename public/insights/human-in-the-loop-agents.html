@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human-in-the-Loop Agent Systems — The Enterprise Reliability Pattern | FiveV</title>
+<meta name="description" content="Fully autonomous agents are a myth. The most reliable enterprise systems combine agent speed with human judgment—agents handle routine decisions, humans handle exceptions and high-stakes choices.">
+<link rel="canonical" href="https://fivev.io/insights/human-in-the-loop-agents">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Human-in-the-Loop Agent Systems — The Enterprise Reliability Pattern | FiveV">
+<meta property="og:description" content="Fully autonomous agents are a myth. The most reliable enterprise systems combine agent speed with human judgment—agents handle routine decisions, humans handle exceptions and high-stakes choices."><meta property="og:url" content="https://fivev.io/insights/human-in-the-loop-agents">
+<meta property="og:image" content="https://fivev.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Human-in-the-Loop Agent Systems \u2014 The Enterprise Reliability Pattern", "datePublished": "2026-02-03", "author": {"@type": "Organization", "name": "FiveV"}, "publisher": {"@type": "Organization", "name": "FiveV"}, "mainEntityOfPage": "https://fivev.io/insights/human-in-the-loop-agents"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#121212,#eef2f6);--mute:light-dark(#4a535a,#a9b6c2);--rule:light-dark(#d4dde2,#283544);--panel:light-dark(#e8eefb,#162233);--acc:light-dark(#2563eb,#6d9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+nav{border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
+.navin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand img{height:32px;width:auto}
+.tab{display:inline-block;width:14px;height:22px;background:var(--acc)}
+.navin .sp{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.navin .sp a{color:var(--mute);text-decoration:none;font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+main.wide{max-width:1240px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px}
+h2{font-size:24px;margin:36px 0 8px}
+h3{font-size:20px;margin:0 0 6px}
+p,li{color:var(--mute)}
+a{color:var(--ink)}
+.meta{font-size:14px;color:var(--mute);margin-bottom:28px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-right:10px}
+article strong{color:var(--ink)}
+article blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--acc)}
+article code{font-size:15px;background:var(--panel);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+article pre{overflow-x:auto;background:var(--panel);padding:14px}
+.list{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.item{padding:24px 28px 26px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.item:nth-child(even){padding-left:28px;border-left:1px solid var(--rule)}
+.item a{text-decoration:none}
+.item a:hover h3{text-decoration:underline}
+.item p{font-size:15px;margin:0}
+.cta{margin-top:48px;padding:24px;border:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta p{margin:0;color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--rule);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer div{max-width:1240px;margin:0 auto;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}.item:nth-child(even){padding-left:0;border-left:0}.navin .sp a:not(.btn){display:none}}</style></head><body>
+<nav><div class="navin"><a class="brand" href="/"><img src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a>
+<div class="sp"><a href="/#practices">Practices</a><a href="/insights">Insights</a><a class="btn" href="/#contact">Book a briefing</a></div></div></nav>
+<main>
+<article>
+<div><span class="tag">Enterprise AI</span></div>
+<h1>Human-in-the-Loop Agent Systems — The Enterprise Reliability Pattern</h1>
+<p class="meta">Feb 3, 2026 · 5 min read</p>
+<h2>The Autonomy Myth</h2>
+<p>Let's burst the bubble: <strong>You do not want fully autonomous agents.</strong> Not for everything.</p>
+<p>If you are running a nuclear power plant—or a bank—you want human oversight. The goal of Enterprise AI is not to replace humans, but to elevate them. We call this the <strong>Human-in-the-Loop (HITL)</strong> pattern.</p>
+<h2>When to Escalate</h2>
+<p>Agents should be lazy. They should look for reasons <em>not</em> to decide. We program them to escalate when:</p>
+<ol>
+<li><strong>Confidence is Low:</strong> "I am only 65% sure this invoice is valid." -&gt; <em>Escalate.</em></li>
+<li><strong>Stakes are High:</strong> "This transaction is over $10,000." -&gt; <em>Escalate.</em></li>
+<li><strong>Ambiguity:</strong> "The user's request could mean A or B." -&gt; <em>Ask for clarification.</em></li>
+</ol>
+<h2>Approval Queues</h2>
+<p>In our systems, agents don't just "fail" to a log file. They push tasks into <strong>Approval Queues</strong>.
+A manager logs into a dashboard and sees 5 items pending review.</p>
+<ul>
+<li><em>Item 1:</em> "Agent recommends refunding $50." -&gt; <em>Click Approve.</em></li>
+<li><em>Item 2:</em> "Agent recommends blocking user." -&gt; <em>Click Reject.</em></li>
+</ul>
+<p>This workflow turns one human into a supervisor of ten agents, multiplying productivity without sacrificing control.</p>
+<h2>The 80/20 Rule</h2>
+<p>The economics are simple. Agents handle the <strong>80% of routine, boring decisions</strong> (password resets, standard reorders, basic data entry). Humans focus entirely on the <strong>20% of complex, nuanced, high-value decisions</strong>.</p>
+<p>This keeps the human engaged and the business safe.</p>
+<h2>Real Example: Expense Approvals</h2>
+<p>We rolled this out for a finance team.</p>
+<ul>
+<li><em>Under $500:</em> Agent auto-approves if the category matches the receipt.</li>
+<li><em>Between $500 - $5,000:</em> Agent validates receipt, checks budget, and routes to manager with a "Recommended Approve" flag.</li>
+<li><em>Over $5,000:</em> Agent routes directly to VP.</li>
+</ul>
+<p>The result? Managers stopped wasting time reviewing $12 coffee receipts and focused on the big spend.</p>
+<h2>Change Management</h2>
+<p>The hardest part isn't the code; it's the culture. You have to teach teams that the agent is a <em>teammate</em>, not a replacement. When the agent asks for help, it's not "broken"—it's being responsible.</p>
+<h2>Conclusion</h2>
+<p>Human-in-the-Loop isn't a limitation of current technology; it is a permanent design feature of responsible AI. It is the pattern that makes agents enterprise-ready today, not tomorrow.</p>
+</article>
+<div class="cta"><p>Want to know which AI bets are worth funding in your business?</p><a class="btn" href="/#scorecard">Take the 5-minute AI scorecard</a></div>
+</main>
+<footer><div><span>© 2026 FiveV</span><a href="/">Home</a><a href="/insights">Insights</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><span>support@fivev.io</span></div></footer>
+</body></html>

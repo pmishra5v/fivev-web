@@ -1,0 +1,53 @@
+name: Deploy to Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # One-time import of the FiveV logos from the old Horizons site.
+      # Skipped once public/brand/ holds them.
+      - name: Import logos from the old site (first run only)
+        run: |
+          if [ ! -f public/brand/logo.png ]; then
+            mkdir -p public/brand
+            base=https://horizons-cdn.hostinger.com/e6c1edb8-840e-4b6f-92f4-f8dd855ce22e
+            curl -fsSL "$base/bd1155258b644ba00ca668c8e78740ee.png" -o public/brand/logo.png
+            curl -fsSL "$base/c6800fee16d1ad08e54b0b13a419250c.png" -o public/brand/logo-alt.png
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/brand
+            git commit -m "Import FiveV logos from the previous site [skip ci]"
+            git push
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Install function dependencies
+        run: npm ci
+        working-directory: functions
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Deploy hosting and functions
+        run: npx --yes firebase-tools@15.37.0 deploy --only hosting,functions --project fivev-web --non-interactive --force
