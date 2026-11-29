@@ -163,7 +163,7 @@ def footer():
 <div class="foot">
 <div class="col"><a class="brand" href="/" style="color:var(--ink)">{MARK}FiveV</a><p class="tagline">{TAGLINE}</p><p>Independent, operator-led AI advisory. We advise, plan and oversee; your team or a vetted partner builds.</p></div>
 <div class="col"><h4>Services</h4>{svc}</div>
-<div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
+<div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><a href="#" id="fv-cookies">Cookie settings</a><p>support@fivev.io</p></div>
 </div>
 <p class="copy">© {date.today().year} FiveV. All rights reserved.</p>
 </footer>"""
@@ -213,6 +213,7 @@ def page(path, title, desc, body, *, schema=(), scripts=(), bubble=True, noindex
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset("site.css")}">
 {ld}
+<script src="{asset("analytics.js")}"></script>
 {js}
 </head>
 <body>
@@ -446,13 +447,13 @@ def insights():
 
 def static():
     cr, ld = crumbs([("Privacy", "/privacy")])
-    body = f"""<section class="band"><div class="wrap narrow prose">{cr}<h1>Privacy</h1><p class="imeta">Last updated: November 28, 2026</p>
+    body = f"""<section class="band"><div class="wrap narrow prose">{cr}<h1>Privacy</h1><p class="imeta">Last updated: November 29, 2026</p>
 <p>This policy covers the FiveV website at fivev.io. The Civic Report SMS service has its own <a href="https://civic-report-afcfa.web.app/privacy">privacy policy</a>.</p>
-<h2>What we collect</h2><p>When you send the contact form, we receive the name, work email, company, service of interest and message you enter. The AI readiness scorecard runs in your browser; your answers are only sent to us if you ask for a written read-out.</p>
+<h2>What we collect</h2><p>We use Google Analytics to count visits and see which pages and actions are used, for example how many people complete the scorecard or request a briefing. When you send the contact form, we receive the name, work email, company, service of interest and message you enter. The AI readiness scorecard runs in your browser; your answers are only sent to us if you ask for a written read-out.</p>
 <h2>How we use it</h2><p>Only to reply to your request and, if you engage FiveV, to run that engagement. We do not sell your information, and we do not add you to marketing lists without asking.</p>
-<h2>Service providers</h2><p>The site is hosted on Google Firebase. Messages are delivered by email through our mail provider, Hostinger. Fonts are served by Google Fonts.</p>
+<h2>Service providers</h2><p>The site is hosted on Google Firebase. Visit statistics are processed by Google Analytics. Messages are delivered by email through our mail provider, Hostinger. Fonts are served by Google Fonts.</p>
 <h2>Retention and your choices</h2><p>We keep enquiry emails for as long as they are needed to respond and for ordinary business records. To ask what we hold about you, or to have it deleted, email support@fivev.io.</p>
-<h2>Cookies</h2><p>The site sets no cookies of its own and uses no advertising or tracking scripts.</p>
+<h2 id="cookies">Cookies and analytics</h2><p>With your consent where the law requires it, Google Analytics sets cookies (names starting with <code>_ga</code>) that tell us how many people visit, which pages they read, how they found the site, and which key actions they take, such as starting or completing the scorecard, opening a case study or requesting a briefing. We do not send your name, email or form contents to Google Analytics. Advertising features, Google signals and ad personalisation are turned off, and we use no advertising cookies.</p><p>Visitors in the European Economic Area, the UK and Switzerland are asked before any analytics cookies are set. Anyone can change their choice at any time with <a href="#" id="fv-cookies-2" onclick="window.fvCookieSettings&&fvCookieSettings();return false">Cookie settings</a>, also linked in the footer. You can also block analytics with your browser's privacy settings.</p>
 <h2>Contact</h2><p>support@fivev.io</p></div></section>"""
     page("/privacy", "Privacy | FiveV", "How FiveV handles information sent through fivev.io.", body, schema=[ld], priority="0.2")
     body = """<section class="band pagehero"><div class="wrap"><h1>That page has moved</h1><p class="lead">The FiveV site has been rebuilt. Try one of these:</p>

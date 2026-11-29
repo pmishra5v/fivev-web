@@ -306,3 +306,8 @@ main{display:block}
 .fbase span::before{content:"✓ ";color:var(--hilarge);font-weight:700}
 @media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.fstep:nth-child(2)::after{display:none}.fsplit{grid-column:1/-1}}
 @media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.fstep::after{right:auto;left:24px;top:auto;bottom:-17px;transform:rotate(135deg)}.fstep:nth-child(2)::after{display:block}}
+
+.fvc{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;max-width:380px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgba(15,23,42,.14);padding:16px 18px;font-size:14px;line-height:1.5}
+.fvc a{color:var(--hitext)}
+.fvcb{display:flex;gap:10px;margin-top:12px}.fvcb .btn{min-height:38px;padding:0 16px;font-size:14px}
+@media (max-width:640px){.fvc{left:12px;right:12px;bottom:12px;max-width:none}body.has-fvc .bubble{display:none}}
