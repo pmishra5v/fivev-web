@@ -7,8 +7,9 @@ const logger = require("firebase-functions/logger");
 const nodemailer = require("nodemailer");
 
 const SMTP_PASS = defineSecret("SMTP_PASS");
-// Mailbox that sends the email, and where form messages are delivered.
-const SMTP_USER = "support@fivev.io";
+// Mailbox that logs in and sends (support@ is an alias of this mailbox),
+// and the address form messages are delivered to.
+const SMTP_USER = "prashant@fivev.io";
 const MAIL_TO = "support@fivev.io";
 
 const ALLOWED_ORIGINS = new Set([
