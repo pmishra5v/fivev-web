@@ -47,6 +47,11 @@
         "source": "/services/ai-bets-workshop",
         "destination": "/services/ai-portfolio-workshop",
         "type": 301
+      },
+      {
+        "source": "/services/ai-enablement",
+        "destination": "/services/ai-implementation-planning",
+        "type": 301
       }
     ],
     "rewrites": [
@@ -73,6 +78,10 @@
           {
             "key": "X-Frame-Options",
             "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           }
         ]
       },
@@ -90,7 +99,7 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=3600"
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       },

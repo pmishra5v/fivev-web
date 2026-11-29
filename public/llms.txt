@@ -1,20 +1,22 @@
 # FiveV
 
-> FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance consulting. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "Pick it. Prove it. Govern it." Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
+> FiveV is an independent, senior-led AI advisory practice offering AI strategy, implementation planning, partner and platform selection, AI governance and delivery assurance. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "Pick it. Prove it. Govern it." Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
 
 Headline: "Put AI reasoning to work in your business, with people in charge." What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. On choosing projects, FiveV's view is that most companies should fund three AI projects, not thirty, and it tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
 Track record (clients unnamed): architected the data platform behind the industry's first addressable advertising system, which enabled a $100M+ revenue opportunity; agentic solutions that build AI reasoning into enterprise workflows, with people and AI agents working as one team, raising operational productivity 40%; an AI-native software delivery framework in which specialised agents take work from product intent to tested release; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
 
-Build work is done by the client's team or a vetted best-shore delivery team (onshore, nearshore or offshore), with one senior lead accountable. FiveV takes no vendor commissions. Contact: support@fivev.io or https://fivev.io/contact.
+FiveV advises, plans and oversees; it does not build. Builds are done by the client's own team or a vetted partner from FiveV's network (onshore, nearshore or offshore, a best-shore model), with one senior lead accountable. Any partner fees are disclosed to the client up front and in writing. Contact: support@fivev.io or https://fivev.io/contact.
 
 ## Services
 - [AI Portfolio Workshop](https://fivev.io/services/ai-portfolio-workshop): Your leadership team narrows every AI idea to the three worth funding. (Half day)
 - [AI Priorities Sprint](https://fivev.io/services/ai-priorities-sprint): Opportunity map, ROI cases, a 12-month roadmap and a risk tier for each funded project. (3 weeks)
 - [AI for the Board](https://fivev.io/services/ai-for-the-board): Directors' briefing on AI value, risk and the questions to put to management. (90 min)
 - [AI Strategy](https://fivev.io/services/ai-strategy): Portfolio reviews, data readiness and investment cases as ideas and vendors arrive. (4–6 weeks)
-- [AI Enablement](https://fivev.io/services/ai-enablement): AI reasoning built into one workflow, in production, plus the operating model to repeat it. (8–12 weeks)
+- [AI Implementation Planning](https://fivev.io/services/ai-implementation-planning): Where AI reasoning fits your workflows, turned into a plan, budget and KPIs. (4–6 weeks)
+- [AI Partner and Platform Selection](https://fivev.io/services/ai-partner-selection): Shortlist, RFP and scored evaluation of AI platforms and delivery partners. (3–6 weeks)
 - [AI Governance](https://fivev.io/services/ai-governance): AI policy, inventory and risk tiers, approval points and board reporting. (4–6 weeks)
+- [AI Delivery Assurance](https://fivev.io/services/ai-delivery-assurance): Independent checkpoint, quality and governance reviews while your partner builds. (During the build)
 - [Fractional Chief AI Officer](https://fivev.io/services/fractional-chief-ai-officer): Senior AI leadership a few days a month: roadmap, delivery, governance and the board. (Monthly)
 
 ## Key pages

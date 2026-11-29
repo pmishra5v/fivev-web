@@ -10,6 +10,7 @@ Sources:
   this file               page copy for services, track record, scorecard, contact
 Shared styles and scripts live in public/assets/.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -36,12 +37,12 @@ ORG = {
     "logo": f"{SITE}/brand/logo.png",
     "image": f"{SITE}/og.png",
     "slogan": TAGLINE,
-    "description": ("FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance. "
+    "description": ("FiveV is an independent, senior-led AI advisory practice offering AI strategy, implementation planning, partner selection and AI governance. "
                     "It helps leadership teams choose where AI pays off, build AI reasoning into the workflows that matter "
                     "and govern it from day one, with people in charge. Engagements are led by an operator who has held the Chief Data & AI Officer seat."),
     "email": "support@fivev.io",
     "areaServed": [{"@type": "Country", "name": "United States"}, "Worldwide (remote)"],
-    "knowsAbout": ["AI strategy", "AI governance", "AI enablement", "Agentic AI", "Generative AI", "AI readiness",
+    "knowsAbout": ["AI strategy", "AI governance", "AI implementation planning", "AI vendor selection", "AI delivery assurance", "Agentic AI", "Generative AI", "AI readiness",
                    "Responsible AI", "NIST AI Risk Management Framework", "ISO/IEC 42001", "EU AI Act",
                    "Data platforms", "Fractional Chief AI Officer"],
 }
@@ -81,24 +82,33 @@ SERVICES = [
          get=["A plain-language view of where AI creates value and risk in your business", "The questions directors should ask management, and what good answers sound like", "A view of your current AI use and its risk tiers", "A one-page follow-up for the board pack"],
          facts=[("Duration", "90 minutes, plus a preparation call"), ("Audience", "Board or committee"), ("Preparation", "Short interview with the CEO or CIO"), ("Fee", "Fixed")],
          how=None),
-    dict(slug="ai-strategy", desc="AI strategy consulting: portfolio reviews, data readiness and independent vendor choices that keep your AI agenda focused and defensible.", stage="Build", name="AI Strategy", short="4–6 weeks",
+    dict(slug="ai-strategy", desc="AI strategy consulting: portfolio reviews, data readiness and independent vendor choices that keep your AI agenda focused and defensible.", stage="Plan", name="AI Strategy", short="4–6 weeks",
          title="AI Strategy consulting: an AI agenda you can defend",
          lede="Keep your AI portfolio focused as new ideas, vendors and models arrive: regular reviews, data and platform readiness, and investment cases the executive committee can approve.",
          one="Portfolio reviews, data readiness and investment cases as ideas and vendors arrive.",
          who=["Executive teams who have finished an initial AI plan and need to keep it current", "CIOs and CDOs weighing platform and vendor choices", "PE operating partners standardising AI across a portfolio"],
-         get=["Quarterly AI portfolio reviews: what to add, stop or scale", "Data and platform readiness assessment", "Investment cases for the executive committee", "Independent vendor and platform choices, with no commissions"],
+         get=["Quarterly AI portfolio reviews: what to add, stop or scale", "Data and platform readiness assessment", "Investment cases for the executive committee", "Independent vendor and platform choices, with any partner fees disclosed up front"],
          facts=[("Duration", "4 to 6 weeks, or quarterly"), ("Led by", "The principal"), ("Works with", "CEO, CIO, CDO, CFO"), ("Fee", "Fixed per engagement or quarter")],
          how=None),
-    dict(slug="ai-enablement", stage="Build", name="AI Enablement", short="8–12 weeks",
-         title="AI Enablement: take AI from pilot to production",
-         desc="AI Enablement: put AI reasoning into the workflows where your people spend time on judgment, and take one use case from pilot to production.",
-         lede="Today's AI can reason: read context, weigh options and decide the next step. FiveV puts that reasoning into the workflows where your people spend time on judgment, takes one use case from pilot to production against one KPI, and builds the operating model to repeat it.",
-         one="AI reasoning built into one workflow, in production, plus the operating model to repeat it.",
-         who=["Companies with AI pilots that never reached production", "Teams that need agents or assistants integrated with ERP, CRM and data platforms", "Engineering organisations adopting AI-assisted software delivery"],
-         get=["One AI use case in production, measured against one KPI", "Agentic workflows where AI reasons through routine judgment and people approve the exceptions", "AI operating model: roles, intake, funding and delivery", "Leadership and team AI literacy built on your own data", "Build by your team or a vetted best-shore team, led by the same senior lead", "Work Before AI teardown: one day per process to remove waste before adding AI"],
-         facts=[("Duration", "8 to 12 weeks"), ("Measure", "One business KPI agreed up front"), ("Build team", "Yours, or a vetted best-shore team"), ("Teardown", "1 day per process")],
+    dict(slug="ai-implementation-planning", stage="Plan", name="AI Implementation Planning", short="4–6 weeks",
+         desc="AI implementation planning: design where AI reasoning fits your workflows and get a build plan, budget and KPIs any partner can deliver.",
+         title="AI Implementation Planning: a build plan any partner can deliver",
+         lede="Today's AI can reason: read context, weigh options and decide the next step. FiveV designs where that reasoning fits your workflows, with people approving what matters, and turns it into a plan, budget and KPIs that your team or any partner can deliver.",
+         one="Where AI reasoning fits your workflows, turned into a plan, budget and KPIs.",
+         who=["Companies with a funded AI project and no clear build plan", "Teams whose pilots stalled before production", "Leaders about to brief vendors or an internal team"],
+         get=["Target workflow design: where agents reason and act, and where people approve", "Solution architecture and data readiness review", "Build plan, budget, timeline and KPIs", "Work Before AI teardown: one day per process to remove waste before adding AI", "A requirements pack ready for partner selection"],
+         facts=[("Duration", "4 to 6 weeks"), ("Output", "Plan, architecture, budget, KPIs"), ("Built by", "Your team or a vetted partner"), ("Fee", "Fixed")],
          how=None),
-    dict(slug="ai-governance", desc="AI governance consulting: AI policy, inventory, risk tiers and board reporting, aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.", stage="Build", name="AI Governance", short="4–6 weeks",
+    dict(slug="ai-partner-selection", stage="Plan", name="AI Partner and Platform Selection", short="3–6 weeks",
+         desc="AI partner and platform selection: an independent shortlist, RFP and scored evaluation, with contract terms that tie payment to results.",
+         title="AI Partner and Platform Selection: choose who builds it, on evidence",
+         lede="Pick the platform and delivery partner on evidence, not demos. FiveV runs the shortlist, RFP and scored evaluation, and helps you set contract terms that tie payment to results.",
+         one="Shortlist, RFP and scored evaluation of AI platforms and delivery partners.",
+         who=["Companies choosing between AI platforms or vendors", "Teams with an RFP to run and little time", "Leaders who want an independent view before signing"],
+         get=["Requirements and weighted evaluation criteria", "A shortlist from the market and FiveV's partner network", "RFP and structured demos using your own data", "A scored comparison and a clear recommendation", "Contract terms: milestones, KPIs, IP and data rights"],
+         facts=[("Duration", "3 to 6 weeks"), ("Output", "Scored recommendation"), ("Independence", "Any partner fees disclosed up front"), ("Fee", "Fixed")],
+         how=None),
+    dict(slug="ai-governance", desc="AI governance consulting: AI policy, inventory, risk tiers and board reporting, aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.", stage="Plan", name="AI Governance", short="4–6 weeks",
          title="AI Governance consulting: controls sized to the risk",
          lede="Most AI governance either blocks everything or controls nothing. FiveV tiers each AI system by what it can affect, then applies just enough control, so low-risk tools move fast and high-risk agents get human approval built in.",
          one="AI policy, inventory and risk tiers, approval points and board reporting.",
@@ -106,6 +116,15 @@ SERVICES = [
          get=["AI policy and acceptable-use standards people actually follow", "An inventory of AI systems and agents in use, including vendor AI", "Risk tiers with approval points, monitoring and incident response", "Board and audit-committee reporting", "Alignment with the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act"],
          facts=[("Duration", "4 to 6 weeks"), ("Output", "Policy, inventory, tiers, reporting"), ("Frameworks", "NIST AI RMF, ISO/IEC 42001, EU AI Act"), ("Fee", "Fixed")],
          how=("Three risk tiers", "ladder")),
+    dict(slug="ai-delivery-assurance", stage="Lead", name="AI Delivery Assurance", short="During the build",
+         desc="AI delivery assurance: independent senior oversight of your AI build, with checkpoint, quality and governance reviews through go-live.",
+         title="AI Delivery Assurance: independent oversight while partners build",
+         lede="An independent senior check on your AI build. FiveV reviews progress, quality and controls at each checkpoint, so problems surface early and go-live is earned.",
+         one="Independent checkpoint, quality and governance reviews while your partner builds.",
+         who=["Companies with an AI build underway", "Boards and sponsors who want independent assurance", "Teams managing more than one vendor"],
+         get=["Checkpoint reviews against the plan and KPIs", "Architecture, quality and security reviews", "Governance checks before each release", "Go-live readiness assessment", "Plain reporting to sponsors and the board"],
+         facts=[("Duration", "For the length of the build"), ("Cadence", "Agreed checkpoint reviews"), ("Reports to", "Sponsor or steering committee"), ("Fee", "Fixed monthly")],
+         how=None),
     dict(slug="fractional-chief-ai-officer", desc="Fractional Chief AI Officer: senior AI leadership a set number of days a month to own the roadmap, steer delivery and brief the board.", stage="Lead", name="Fractional Chief AI Officer", short="Monthly",
          title="Fractional Chief AI Officer: senior AI leadership without a full-time hire",
          lede="Senior AI leadership for a set number of days each month: own the AI roadmap, steer delivery, chair AI governance and brief the board.",
@@ -120,7 +139,7 @@ SVC = {s["slug"]: s for s in SERVICES}
 # ---------------------------------------------------------------- page shell
 def nav():
     groups = []
-    for stage in ("Start", "Build", "Lead"):
+    for stage in ("Start", "Plan", "Lead"):
         groups.append(f"<span>{stage}</span>" + "".join(
             f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES if s["stage"] == stage))
     logo = ('<img class="logo" src="/brand/logo.png" alt="" width="32" height="32" '
@@ -138,7 +157,7 @@ def footer():
     svc = "".join(f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES)
     return f"""<footer>
 <div class="foot">
-<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">{TAGLINE}</p><p>Senior-led AI strategy, enablement and governance. Fund the few AI projects that pay, get them into production, and keep them under control.</p></div>
+<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">{TAGLINE}</p><p>Independent, senior-led AI advisory. We advise, plan and oversee; your team or a vetted partner builds.</p></div>
 <div class="col"><h4>Services</h4>{svc}</div>
 <div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
 </div>
@@ -146,7 +165,7 @@ def footer():
 </footer>"""
 
 
-BUBBLE = ('<a class="bubble" href="/scorecard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+BUBBLE = ('<a class="bubble" href="/scorecard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
           '<span>Free AI scorecard</span></a>')
 
 
@@ -159,10 +178,16 @@ def crumbs(trail):
     return f'<p class="crumbs">{links}</p>', ld
 
 
+def asset(name):
+    """URL with a content hash, so browsers fetch new styles and scripts after every deploy."""
+    f = PUB / "assets" / name
+    return f"/assets/{name}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
+
+
 def page(path, title, desc, body, *, schema=(), scripts=(), bubble=True, noindex=False, priority="0.7"):
     lds = [ORG] + list(schema)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
-    js = "".join(f'<script src="/assets/{s}.js" defer></script>' for s in ("site",) + tuple(scripts))
+    js = "".join(f'<script src="{asset(s + ".js")}" defer></script>' for s in ("site",) + tuple(scripts))
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
     out = f"""<!DOCTYPE html>
 <html lang="en">
@@ -182,7 +207,7 @@ def page(path, title, desc, body, *, schema=(), scripts=(), bubble=True, noindex
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{asset("site.css")}">
 {ld}
 {js}
 </head>
@@ -228,16 +253,20 @@ def faq_schema():
         for q, a in qa]}
 
 
-def journey():
-    j = part("services")
-    for s in SERVICES:
-        pass
-    mapping = {"#workshop": "ai-portfolio-workshop", "#sprint": "ai-priorities-sprint", "#board": "ai-for-the-board",
-               "#strategy": "ai-strategy", "#enablement": "ai-enablement", "#teardown": "ai-enablement",
-               "#ai-governance": "ai-governance", "#fractional": "fractional-chief-ai-officer"}
-    for a, slug in mapping.items():
-        j = j.replace(f'href="{a}"', f'href="/services/{slug}"')
-    return j
+STAGES = [("Start", "Decide what to fund"), ("Plan", "Design it, choose who builds it"), ("Lead", "Keep delivery on course")]
+
+
+def journey(title="Services", sub="We advise, plan and oversee. Your team or a vetted partner builds."):
+    cols = []
+    for k, (stage, d) in enumerate(STAGES):
+        items = "".join(f'<a class="jit" href="/services/{s["slug"]}"><span>{esc(s["name"])}</span><em>{esc(s["short"])}</em></a>'
+                        for s in SERVICES if s["stage"] == stage)
+        note = '<p class="jnote">Most clients start with a workshop or sprint.</p>' if stage == "Lead" else ""
+        cols.append(f'<div class="jcol"><div class="jh"><i>{k + 1}</i><div><b>{stage}</b><span>{esc(d)}</span></div></div>{items}{note}</div>')
+    return f'''<section class="band" id="services"><div class="wrap">
+<div class="sechead"><h2>{esc(title)}</h2><p>{esc(sub)}</p></div>
+<div class="journey">{"".join(cols)}</div>
+</div></section>'''
 
 
 def home():
@@ -247,8 +276,8 @@ def home():
     body = hero + "\n" + bands([part("problems"), journey(), results, part("faq")]) + "\n" + cta_band()
     web = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/", "name": "FiveV",
            "publisher": {"@id": f"{SITE}/#org"}}
-    page("/", "FiveV | AI strategy, enablement and governance consulting",
-         "Put AI reasoning to work in your business, with people in charge. Senior-led AI strategy, enablement and governance for leadership teams.",
+    page("/", "FiveV | Independent AI strategy, planning and governance advisory",
+         "Put AI reasoning to work in your business, with people in charge. Independent, senior-led AI strategy, planning and governance for leadership teams.",
          body, schema=[web, faq_schema()], priority="1.0")
 
 
@@ -257,14 +286,14 @@ def services_index():
     cards = "".join(f"""<a class="svcard" href="/services/{s['slug']}"><span class="stage">{s['stage']}</span><h3>{esc(s['name'])}</h3><p>{esc(s['one'])}</p><span class="chip">{esc(s['short'])}</span></a>"""
                     for s in SERVICES)
     body = f"""<section class="band pagehero"><div class="wrap">{cr}<h1>AI consulting services</h1>
-<p class="lead">Seven ways to work with FiveV, from a half-day workshop to an ongoing fractional role. Start small, build what works, keep it on course.</p></div></section>
-{journey().replace('<section class="band tint" id="services">','<section class="band tint" id="services">').replace('<h2>Services</h2>','<h2>The path</h2>')}
+<p class="lead">Independent AI advice, from a half-day workshop to an ongoing fractional role. FiveV advises, plans and oversees; your team or a vetted partner builds, and any partner fees are disclosed up front.</p></div></section>
+{bands([journey("The path")])}
 <section class="band"><div class="wrap"><div class="sechead"><h2>Every service</h2><p>Fixed scope and fee, agreed before work starts.</p></div><div class="svcgrid">{cards}</div></div></section>
 {cta_band()}"""
     items = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/services/{s['slug']}", "name": s["name"]} for i, s in enumerate(SERVICES)]}
     page("/services", "AI consulting services | FiveV",
-         "AI strategy, AI enablement and AI governance services: AI Portfolio Workshop, AI Priorities Sprint, AI for the Board, and Fractional Chief AI Officer.",
+         "Independent AI advisory services: AI strategy, implementation planning, partner and platform selection, AI governance, delivery assurance and fractional Chief AI Officer.",
          body, schema=[ld, items], priority="0.9")
 
 
@@ -439,13 +468,13 @@ def seo_files():
     arts = "\n".join(f"- [{a['title']}]({SITE}/insights/{a['slug']}): {a['summary']}" for a in ARTICLES)
     llms = f"""# FiveV
 
-> FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance consulting. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
+> FiveV is an independent, senior-led AI advisory practice offering AI strategy, implementation planning, partner and platform selection, AI governance and delivery assurance. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
 
 Headline: "Put AI reasoning to work in your business, with people in charge." What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. On choosing projects, FiveV's view is that most companies should fund three AI projects, not thirty, and it tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
 Track record (clients unnamed): architected the data platform behind the industry's first addressable advertising system, which enabled a $100M+ revenue opportunity; agentic solutions that build AI reasoning into enterprise workflows, with people and AI agents working as one team, raising operational productivity 40%; an AI-native software delivery framework in which specialised agents take work from product intent to tested release; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
 
-Build work is done by the client's team or a vetted best-shore delivery team (onshore, nearshore or offshore), with one senior lead accountable. FiveV takes no vendor commissions. Contact: support@fivev.io or {SITE}/contact.
+FiveV advises, plans and oversees; it does not build. Builds are done by the client's own team or a vetted partner from FiveV's network (onshore, nearshore or offshore, a best-shore model), with one senior lead accountable. Any partner fees are disclosed to the client up front and in writing. Contact: support@fivev.io or {SITE}/contact.
 
 ## Services
 {svc}
