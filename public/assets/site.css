@@ -21,8 +21,8 @@ p{margin:0}
 .tint{background:var(--panel)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
 .navin{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.logo{height:32px;width:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.035em}
+.logo{height:26px;width:auto;flex:none}
 .tab{display:inline-block;width:14px;height:22px;background:var(--red)}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;font-size:15px;color:var(--mute)}
@@ -210,6 +210,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 .foot{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:24px}
 .foot p,.foot a{color:var(--mute);font-size:14px;text-decoration:none}
 .foot a:hover{color:var(--ink)}
+.foot a.brand{font-size:21px;color:var(--ink);margin-bottom:6px}
 .foot .tagline{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:var(--ink);font-weight:600}
 .foot h4{margin:0 0 10px;font-size:14px}
 .foot .col{display:flex;flex-direction:column;gap:6px}

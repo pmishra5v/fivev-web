@@ -34,7 +34,7 @@ ORG = {
     "@id": f"{SITE}/#org",
     "name": "FiveV",
     "url": SITE + "/",
-    "logo": f"{SITE}/brand/logo.png",
+    "logo": f"{SITE}/brand/fivev-logo-512.png",
     "image": f"{SITE}/og.png",
     "slogan": TAGLINE,
     "description": ("FiveV is an independent, senior-led AI advisory practice offering AI strategy, implementation planning, partner selection and AI governance. "
@@ -137,13 +137,17 @@ SERVICES = [
 SVC = {s["slug"]: s for s in SERVICES}
 
 # ---------------------------------------------------------------- page shell
+MARK = ('<svg class="logo" viewBox="0 0 88 74" width="34" height="29" aria-hidden="true" focusable="false">'
+        + "".join(f'<rect x="{i*19}" y="{74-h}" width="12" height="{h}" rx="6" fill="{"#06B6D4" if i == 2 else "currentColor"}"/>'
+                  for i, h in enumerate([74, 56, 38, 56, 74])) + "</svg>")
+
+
 def nav():
     groups = []
     for stage, _ in STAGES:
         groups.append(f"<span>{esc(stage)}</span>" + "".join(
             f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES if s["stage"] == stage))
-    logo = ('<img class="logo" src="/brand/logo.png" alt="" width="32" height="32" '
-            "onerror=\"this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))\">")
+    logo = MARK
     return f"""<nav><div class="navin">
 <a class="brand" href="/" aria-label="FiveV home">{logo}FiveV</a>
 <div class="links"><details class="dd"><summary>Services</summary><div class="ddm">
@@ -157,7 +161,7 @@ def footer():
     svc = "".join(f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES)
     return f"""<footer>
 <div class="foot">
-<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">{TAGLINE}</p><p>Independent, senior-led AI advisory. We advise, plan and oversee; your team or a vetted partner builds.</p></div>
+<div class="col"><a class="brand" href="/" style="color:var(--ink)">{MARK}FiveV</a><p class="tagline">{TAGLINE}</p><p>Independent, senior-led AI advisory. We advise, plan and oversee; your team or a vetted partner builds.</p></div>
 <div class="col"><h4>Services</h4>{svc}</div>
 <div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
 </div>
@@ -198,7 +202,7 @@ def page(path, title, desc, body, *, schema=(), scripts=(), bubble=True, noindex
 <meta name="description" content="{esc(desc)}">
 {robots}
 <link rel="canonical" href="{SITE}{path}">
-<link rel="icon" href="/brand/logo.png" type="image/png"><link rel="apple-touch-icon" href="/brand/logo.png">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FiveV">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{esc(title)}">
