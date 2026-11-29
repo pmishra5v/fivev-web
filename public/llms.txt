@@ -1,6 +1,6 @@
 # FiveV
 
-> FiveV is an independent, senior-led AI advisory practice offering AI strategy, implementation planning, partner and platform selection, AI governance and delivery assurance. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "Pick it. Prove it. Govern it." Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
+> FiveV is an independent, senior-led AI advisory practice offering AI strategy, organised as three practices: AI Strategy, AI Implementation Advisory (implementation planning, partner and platform selection, delivery assurance) and AI Governance & Leadership. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "Pick it. Prove it. Govern it." Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
 
 Headline: "Put AI reasoning to work in your business, with people in charge." What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. On choosing projects, FiveV's view is that most companies should fund three AI projects, not thirty, and it tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
@@ -12,7 +12,7 @@ FiveV advises, plans and oversees; it does not build. Builds are done by the cli
 - [AI Portfolio Workshop](https://fivev.io/services/ai-portfolio-workshop): Your leadership team narrows every AI idea to the three worth funding. (Half day)
 - [AI Priorities Sprint](https://fivev.io/services/ai-priorities-sprint): Opportunity map, ROI cases, a 12-month roadmap and a risk tier for each funded project. (3 weeks)
 - [AI for the Board](https://fivev.io/services/ai-for-the-board): Directors' briefing on AI value, risk and the questions to put to management. (90 min)
-- [AI Strategy](https://fivev.io/services/ai-strategy): Portfolio reviews, data readiness and investment cases as ideas and vendors arrive. (4–6 weeks)
+- [AI Strategy Advisory](https://fivev.io/services/ai-strategy): Portfolio reviews, data readiness and investment cases as ideas and vendors arrive. (Quarterly)
 - [AI Implementation Planning](https://fivev.io/services/ai-implementation-planning): Where AI reasoning fits your workflows, turned into a plan, budget and KPIs. (4–6 weeks)
 - [AI Partner and Platform Selection](https://fivev.io/services/ai-partner-selection): Shortlist, RFP and scored evaluation of AI platforms and delivery partners. (3–6 weeks)
 - [AI Governance](https://fivev.io/services/ai-governance): AI policy, inventory and risk tiers, approval points and board reporting. (4–6 weeks)
@@ -21,7 +21,7 @@ FiveV advises, plans and oversees; it does not build. Builds are done by the cli
 
 ## Key pages
 - [Home](https://fivev.io/): what FiveV does, point of view, track record and FAQ
-- [Services](https://fivev.io/services): all services and the Start, Build, Lead path
+- [Services](https://fivev.io/services): all services, grouped into three practices
 - [Track record](https://fivev.io/track-record): case studies and credentials
 - [AI readiness scorecard](https://fivev.io/scorecard): free 10-question assessment
 - [Contact](https://fivev.io/contact): book a 30-minute AI briefing

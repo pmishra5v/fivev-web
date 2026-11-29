@@ -18,7 +18,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://fivev-web.firebaseapp.com",
 ]);
 const PRACTICES = new Set([
-  "AI Portfolio Workshop", "AI Priorities Sprint", "AI Strategy", "AI Enablement", "AI Implementation Planning", "AI Partner and Platform Selection", "AI Delivery Assurance",
+  "AI Portfolio Workshop", "AI Priorities Sprint", "AI Strategy", "AI Strategy Advisory", "AI Enablement", "AI Implementation Planning", "AI Partner and Platform Selection", "AI Delivery Assurance",
   "AI Governance", "Fractional Chief AI Officer", "AI for the Board", "Not sure yet", "AI scorecard",
 ]);
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
