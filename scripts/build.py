@@ -1,99 +1,360 @@
 #!/usr/bin/env python3
-"""Generate the secondary pages of fivev.io from content/insights.json.
+"""Build every page of fivev.io into public/.
 
-Run after editing an article or adding one:  python3 scripts/build.py
-Needs:  pip install markdown
-The homepage (public/index.html) is edited by hand and is not touched.
+    pip install markdown
+    python3 scripts/build.py
+
+Sources:
+  src/partials/*.html     homepage sections and shared visuals (hand-edited HTML)
+  content/insights.json   articles (Markdown in "content")
+  this file               page copy for services, track record, scorecard, contact
+Shared styles and scripts live in public/assets/.
 """
 import html
 import json
 import pathlib
 import re
-from datetime import datetime
+from datetime import date, datetime
 
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
-ARTICLES = json.loads((ROOT / "content" / "insights.json").read_text(encoding="utf-8"))
+PART = ROOT / "src" / "partials"
 SITE = "https://fivev.io"
+TODAY = date.today().isoformat()
+TAGLINE = "Pick it. Prove it. Govern it."
+ARTICLES = json.loads((ROOT / "content" / "insights.json").read_text(encoding="utf-8"))
+SITEMAP = []
 
-CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#121212,#eef2f6);--mute:light-dark(#4a535a,#a9b6c2);--rule:light-dark(#d4dde2,#283544);--panel:light-dark(#e8eefb,#162233);--acc:light-dark(#2563eb,#6d9cff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
-nav{border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
-.navin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
-.brand img{height:32px;width:auto}
-.tab{display:inline-block;width:14px;height:22px;background:var(--acc)}
-.navin .sp{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.navin .sp a{color:var(--mute);text-decoration:none;font-size:15px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
-main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
-main.wide{max-width:1240px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px}
-h2{font-size:24px;margin:36px 0 8px}
-h3{font-size:20px;margin:0 0 6px}
-p,li{color:var(--mute)}
-a{color:var(--ink)}
-.meta{font-size:14px;color:var(--mute);margin-bottom:28px}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-right:10px}
-article strong{color:var(--ink)}
-article blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--acc)}
-article code{font-size:15px;background:var(--panel);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
-article pre{overflow-x:auto;background:var(--panel);padding:14px}
-.list{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.item{padding:24px 28px 26px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
-.item:nth-child(even){padding-left:28px;border-left:1px solid var(--rule)}
-.item a{text-decoration:none}
-.item a:hover h3{text-decoration:underline}
-.item p{font-size:15px;margin:0}
-.cta{margin-top:48px;padding:24px;border:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.cta p{margin:0;color:var(--ink);font-weight:600}
-footer{border-top:1px solid var(--rule);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
-footer div{max-width:1240px;margin:0 auto;display:flex;gap:18px;flex-wrap:wrap}
-footer a{color:var(--mute)}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}.item:nth-child(even){padding-left:0;border-left:0}.navin .sp a:not(.btn){display:none}}"""
-
-LOGO = ('<img src="/brand/logo.png" alt="" '
-        "onerror=\"this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))\">")
+ORG = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": f"{SITE}/#org",
+    "name": "FiveV",
+    "url": SITE + "/",
+    "logo": f"{SITE}/brand/logo.png",
+    "image": f"{SITE}/og.png",
+    "slogan": TAGLINE,
+    "description": ("FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance. "
+                    "It helps leadership teams pick the few AI projects worth funding, put them into production and "
+                    "keep them under control. Engagements are led by an operator who has held the Chief Data & AI Officer seat."),
+    "email": "support@fivev.io",
+    "areaServed": [{"@type": "Country", "name": "United States"}, "Worldwide (remote)"],
+    "knowsAbout": ["AI strategy", "AI governance", "AI enablement", "Agentic AI", "Generative AI", "AI readiness",
+                   "Responsible AI", "NIST AI Risk Management Framework", "ISO/IEC 42001", "EU AI Act",
+                   "Data platforms", "Fractional Chief AI Officer"],
+}
 
 
-def page(title, desc, path, body, wide=False, extra_head="", noindex=False):
-    robots = '<meta name="robots" content="noindex">' if noindex else ""
-    return f"""<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{SITE}{path}">{robots}
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def part(name):
+    return (PART / f"{name}.html").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- services data
+SERVICES = [
+    dict(slug="ai-bets-workshop", stage="Start", name="AI Bets Workshop", short="Half day",
+         title="AI Bets Workshop: pick the three AI projects worth funding",
+         lede="Half a day with your leadership team. Every AI idea, pilot and vendor pitch faces four tests, and you leave with the three worth funding and a clear reason for every no.",
+         one="Your leadership team narrows every AI idea to the three worth funding.",
+         who=["Leadership teams with more AI ideas and pilots than budget", "CEOs who need one agreed AI agenda across the executive team", "Companies about to sign a large AI platform contract"],
+         get=["A ranked shortlist of three AI bets", "A one-page charter per bet: problem, fix, owner, 90-day measure, risk tier and stop rule", "A parked list, with the reason each idea waits", "A clear next step for each funded bet"],
+         facts=[("Format", "Half day, on site or remote"), ("Who attends", "CEO and executive team, 6 to 12 people"), ("Preparation", "One list of current AI ideas, pilots and proposals"), ("Fee", "Fixed")],
+         how=("Four tests, thirty ideas in, three out", "funnel")),
+    dict(slug="ai-priorities-sprint", stage="Start", name="AI Priorities Sprint", short="3 weeks",
+         title="AI Priorities Sprint: a funded AI roadmap in three weeks",
+         lede="A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI bets to fund, which to stop, and what controls each one needs.",
+         one="Opportunity map, ROI cases, a 12-month roadmap and a risk tier for each funded bet.",
+         who=["Companies ready to commit budget to AI this year", "Leaders who need a board-ready AI plan", "Teams with pilots that never reached production"],
+         get=["An opportunity map of every AI idea, scored on value, data readiness and risk", "ROI cases for the top three", "A 12-month roadmap with owners and success measures", "A governance tier for each funded bet", "A board-ready readout"],
+         facts=[("Duration", "3 weeks"), ("Fee", "Fixed, agreed before work starts"), ("Led by", "The principal, throughout"), ("You keep", "Map, ROI cases, roadmap and governance starter kit")],
+         how=("Week by week", "weeks")),
+    dict(slug="ai-for-the-board", stage="Start", name="AI for the Board", short="90 min",
+         title="AI for the Board: AI value, risk and oversight for directors",
+         lede="A 90-minute briefing that gives directors a plain-language view of AI value and risk, built around your company's own AI portfolio, and the questions to put to management.",
+         one="Directors' briefing on AI value, risk and the questions to put to management.",
+         who=["Boards and audit or risk committees", "Chairs preparing for an AI strategy discussion", "Companies whose regulators or investors are asking about AI"],
+         get=["A plain-language view of where AI creates value and risk in your business", "The questions directors should ask management, and what good answers sound like", "A view of your current AI use and its risk tiers", "A one-page follow-up for the board pack"],
+         facts=[("Duration", "90 minutes, plus a preparation call"), ("Audience", "Board or committee"), ("Preparation", "Short interview with the CEO or CIO"), ("Fee", "Fixed")],
+         how=None),
+    dict(slug="ai-strategy", stage="Build", name="AI Strategy", short="4–6 weeks",
+         title="AI Strategy consulting: an AI agenda you can defend",
+         lede="Keep your AI portfolio focused as new ideas, vendors and models arrive: regular reviews, data and platform readiness, and investment cases the executive committee can approve.",
+         one="Portfolio reviews, data readiness and investment cases as ideas and vendors arrive.",
+         who=["Executive teams who have finished an initial AI plan and need to keep it current", "CIOs and CDOs weighing platform and vendor choices", "PE operating partners standardising AI across a portfolio"],
+         get=["Quarterly AI portfolio reviews: what to add, stop or scale", "Data and platform readiness assessment", "Investment cases for the executive committee", "Independent vendor and platform choices, with no commissions"],
+         facts=[("Duration", "4 to 6 weeks, or quarterly"), ("Led by", "The principal"), ("Works with", "CEO, CIO, CDO, CFO"), ("Fee", "Fixed per engagement or quarter")],
+         how=None),
+    dict(slug="ai-enablement", stage="Build", name="AI Enablement", short="8–12 weeks",
+         title="AI Enablement: take AI from pilot to production",
+         lede="Take one AI use case from pilot to production against one business KPI, and build the operating model and skills to repeat it without outside help.",
+         one="One use case from pilot to production, plus the operating model to repeat it.",
+         who=["Companies with AI pilots that never reached production", "Teams that need agents or assistants integrated with ERP, CRM and data platforms", "Engineering organisations adopting AI-assisted software delivery"],
+         get=["One AI use case in production, measured against one KPI", "AI operating model: roles, intake, funding and delivery", "Leadership and team AI literacy built on your own data", "Build by your team or a vetted best-shore team, led by the same senior lead", "Work Before AI teardown: one day per process to remove waste before adding AI"],
+         facts=[("Duration", "8 to 12 weeks"), ("Measure", "One business KPI agreed up front"), ("Build team", "Yours, or a vetted best-shore team"), ("Teardown", "1 day per process")],
+         how=None),
+    dict(slug="ai-governance", stage="Build", name="AI Governance", short="4–6 weeks",
+         title="AI Governance consulting: controls sized to the risk",
+         lede="Most AI governance either blocks everything or controls nothing. FiveV tiers each AI system by what it can affect, then applies just enough control, so low-risk tools move fast and high-risk agents get human approval built in.",
+         one="AI policy, inventory and risk tiers, approval points and board reporting.",
+         who=["Boards and executives asking how AI is controlled", "Risk, compliance and legal leaders", "Companies in regulated industries such as banking, lending and healthcare"],
+         get=["AI policy and acceptable-use standards people actually follow", "An inventory of AI systems and agents in use, including vendor AI", "Risk tiers with approval points, monitoring and incident response", "Board and audit-committee reporting", "Alignment with the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act"],
+         facts=[("Duration", "4 to 6 weeks"), ("Output", "Policy, inventory, tiers, reporting"), ("Frameworks", "NIST AI RMF, ISO/IEC 42001, EU AI Act"), ("Fee", "Fixed")],
+         how=("Three risk tiers", "ladder")),
+    dict(slug="fractional-chief-ai-officer", stage="Lead", name="Fractional Chief AI Officer", short="Monthly",
+         title="Fractional Chief AI Officer: senior AI leadership without a full-time hire",
+         lede="Senior AI leadership for a set number of days each month: own the AI roadmap, steer delivery, chair AI governance and brief the board.",
+         one="Senior AI leadership a few days a month: roadmap, delivery, governance and the board.",
+         who=["Mid-size companies not ready for a full-time Chief AI Officer", "Companies between AI leaders", "PE-backed businesses that need AI leadership quickly"],
+         get=["Ownership of the AI roadmap and portfolio", "Oversight of delivery teams and vendors", "Chairing of the AI governance forum", "Regular board and executive briefings", "Coaching for the internal team that will take over"],
+         facts=[("Model", "Monthly retainer"), ("Time", "A set number of days each month"), ("Reports to", "CEO or COO"), ("Fee", "Fixed monthly")],
+         how=None),
+]
+SVC = {s["slug"]: s for s in SERVICES}
+
+# ---------------------------------------------------------------- page shell
+def nav():
+    groups = []
+    for stage in ("Start", "Build", "Lead"):
+        groups.append(f"<span>{stage}</span>" + "".join(
+            f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES if s["stage"] == stage))
+    logo = ('<img class="logo" src="/brand/logo.png" alt="" width="32" height="32" '
+            "onerror=\"this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))\">")
+    return f"""<nav><div class="navin">
+<a class="brand" href="/" aria-label="FiveV home">{logo}FiveV</a>
+<div class="links"><details class="dd"><summary>Services</summary><div class="ddm">
+<a href="/services" class="all">All services</a>
+{"".join(groups)}</div></details><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard" class="free">Free AI scorecard</a></div>
+<a class="btn" href="/contact">Book a briefing</a>
+</div></nav>"""
+
+
+def footer():
+    svc = "".join(f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES)
+    return f"""<footer>
+<div class="foot">
+<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">{TAGLINE}</p><p>Senior-led AI strategy, enablement and governance. Fund the few AI bets that pay, get them into production, and keep them under control.</p></div>
+<div class="col"><h4>Services</h4>{svc}</div>
+<div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
+</div>
+<p class="copy">© {date.today().year} FiveV. All rights reserved.</p>
+</footer>"""
+
+
+BUBBLE = ('<a class="bubble" href="/scorecard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+          '<span>Free AI scorecard</span></a>')
+
+
+def crumbs(trail):
+    items = [("Home", "/")] + trail
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+    links = " / ".join(f'<a href="{u}">{esc(n)}</a>' if i < len(items) - 1 else f"<span>{esc(n)}</span>"
+                       for i, (n, u) in enumerate(items))
+    return f'<p class="crumbs">{links}</p>', ld
+
+
+def page(path, title, desc, body, *, schema=(), scripts=(), bubble=True, noindex=False, priority="0.7"):
+    lds = [ORG] + list(schema)
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    js = "".join(f'<script src="/assets/{s}.js" defer></script>' for s in ("site",) + tuple(scripts))
+    robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
+    out = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+{robots}
+<link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="/brand/logo.png" type="image/png"><link rel="apple-touch-icon" href="/brand/logo.png">
-<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-{extra_head}
+<meta property="og:type" content="website"><meta property="og:site_name" content="FiveV">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>
-<nav><div class="navin"><a class="brand" href="/">{LOGO}FiveV</a>
-<div class="sp"><a href="/#services">Services</a><a href="/#results">Results</a><a href="/insights">Insights</a><a href="/#scorecard" style="color:var(--acc);font-weight:600">Free AI scorecard</a><a class="btn" href="/#contact">Book a briefing</a></div></div></nav>
-<main{' class="wide"' if wide else ''}>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+{ld}
+{js}
+</head>
+<body>
+{nav()}
+<main>
 {body}
 </main>
-<footer><div><span>© {datetime.now().year} FiveV</span><a href="/">Home</a><a href="/insights">Insights</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><span>support@fivev.io</span></div></footer>
-</body></html>
+{footer()}
+{BUBBLE if bubble else ""}
+</body>
+</html>
 """
+    target = PUB / ("index.html" if path == "/" else path.strip("/") + ".html")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(out, encoding="utf-8")
+    if not noindex:
+        SITEMAP.append((path, priority))
 
 
-def tags(a):
-    return "".join(f'<span class="tag">{html.escape(t)}</span>' for t in a["tags"])
+def bands(sections, first_tint=True):
+    """Alternate tinted and white bands."""
+    out = []
+    for k, sec in enumerate(sections):
+        tint = (k % 2 == 0) == first_tint
+        sec = re.sub(r'^<section class="band( tint)?"', '<section class="band' + (" tint" if tint else "") + '"', sec.strip())
+        out.append(sec)
+    return "\n\n".join(out)
 
 
+def cta_band(text="Start with a 30-minute AI briefing", sub="Bring your AI ideas, stalled pilots or board questions. Leave knowing where to focus first.", service=None):
+    q = f"?service={esc(service)}" if service else ""
+    return f"""<section class="band ctaband"><div class="wrap ctain"><div><h2>{esc(text)}</h2><p>{esc(sub)}</p></div>
+<div class="ctabtns"><a class="btn" href="/contact{q}">Book a briefing</a><a class="btn ghost" href="/scorecard">Take the AI scorecard</a></div></div></section>"""
+
+
+# ---------------------------------------------------------------- pages
+def faq_schema():
+    f = part("faq")
+    qa = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", f, re.S)
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub("<[^>]+>", "", a))}}
+        for q, a in qa]}
+
+
+def journey():
+    j = part("services")
+    for s in SERVICES:
+        pass
+    mapping = {"#workshop": "ai-bets-workshop", "#sprint": "ai-priorities-sprint", "#board": "ai-for-the-board",
+               "#strategy": "ai-strategy", "#enablement": "ai-enablement", "#teardown": "ai-enablement",
+               "#ai-governance": "ai-governance", "#fractional": "fractional-chief-ai-officer"}
+    for a, slug in mapping.items():
+        j = j.replace(f'href="{a}"', f'href="/services/{slug}"')
+    return j
+
+
+def home():
+    hero = part("hero").replace('href="#scorecard"', 'href="/scorecard"').replace('href="#contact"', 'href="/contact"')
+    results = part("results").replace("<h2>Track record</h2>", '<h2><a class="hlink" href="/track-record">Track record</a></h2>')
+    results = results.replace('<div class="seat">', '<p class="more"><a href="/track-record">Full track record and credentials →</a></p>\n<div class="seat">')
+    body = hero + "\n" + bands([part("problems"), journey(), results, part("faq")]) + "\n" + cta_band()
+    web = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/", "name": "FiveV",
+           "publisher": {"@id": f"{SITE}/#org"}}
+    page("/", "FiveV | AI strategy, enablement and governance consulting",
+         "FiveV helps leadership teams pick the few AI projects worth funding, put them into production and govern them. Senior-led AI strategy, enablement and governance.",
+         body, schema=[web, faq_schema()], scripts=("map",), priority="1.0")
+
+
+def services_index():
+    cr, ld = crumbs([("Services", "/services")])
+    cards = "".join(f"""<a class="svcard" href="/services/{s['slug']}"><span class="stage">{s['stage']}</span><h3>{esc(s['name'])}</h3><p>{esc(s['one'])}</p><span class="chip">{esc(s['short'])}</span></a>"""
+                    for s in SERVICES)
+    body = f"""<section class="band pagehero"><div class="wrap">{cr}<h1>AI consulting services</h1>
+<p class="lead">Seven ways to work with FiveV, from a half-day workshop to an ongoing fractional role. Start small, build what works, keep it on course.</p></div></section>
+{journey().replace('<section class="band tint" id="services">','<section class="band tint" id="services">').replace('<h2>Services</h2>','<h2>The path</h2>')}
+<section class="band"><div class="wrap"><div class="sechead"><h2>Every service</h2><p>Fixed scope and fee, agreed before work starts.</p></div><div class="svcgrid">{cards}</div></div></section>
+{cta_band()}"""
+    items = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/services/{s['slug']}", "name": s["name"]} for i, s in enumerate(SERVICES)]}
+    page("/services", "AI consulting services | FiveV",
+         "AI strategy, AI enablement and AI governance services: AI Bets Workshop, AI Priorities Sprint, AI for the Board, and Fractional Chief AI Officer.",
+         body, schema=[ld, items], priority="0.9")
+
+
+def service_page(s):
+    cr, ld = crumbs([("Services", "/services"), (s["name"], f"/services/{s['slug']}")])
+    who = "".join(f"<li>{esc(x)}</li>" for x in s["who"])
+    get = "".join(f"<li>{esc(x)}</li>" for x in s["get"])
+    facts = "".join(f"<div><span>{esc(k)}</span><b>{esc(v)}</b></div>" for k, v in s["facts"])
+    how = ""
+    if s["how"]:
+        h2, visual = s["how"]
+        extra = ('<p class="note" style="margin-top:10px">Illustrative counts. Each funded bet gets a one-page charter.</p>' if visual == "funnel" else
+                 '<p class="std">Aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.</p>' if visual == "ladder" else "")
+        how = f'<section class="band tint"><div class="wrap"><div class="sechead"><h2>{esc(h2)}</h2><p></p></div>{part(visual)}{extra}</div></section>'
+    related = [x for x in SERVICES if x["slug"] != s["slug"]][:0]
+    same = [x for x in SERVICES if x["slug"] != s["slug"]]
+    nxt = "".join(f'<a class="jit" href="/services/{x["slug"]}"><span>{esc(x["name"])}</span><em>{esc(x["short"])}</em></a>' for x in same[:4])
+    body = f"""<section class="band pagehero"><div class="wrap">{cr}<p class="kicker">{esc(s['stage'])} · {esc(s['short'])}</p><h1>{esc(s['title'])}</h1>
+<p class="lead">{esc(s['lede'])}</p>
+<div class="cta"><a class="btn" href="/contact?service={esc(s['name'])}">Book a briefing about this</a><a class="btn ghost" href="/scorecard">Take the AI scorecard</a></div>
+<div class="facts">{facts}</div></div></section>
+<section class="band tint"><div class="wrap two">
+<div><h2>Who it's for</h2><ul class="ticks">{who}</ul></div>
+<div><h2>What you get</h2><ul class="ticks">{get}</ul></div>
+</div></section>
+{how.replace('band tint','band') if how else ''}
+<section class="band{' tint' if how else ''}"><div class="wrap"><div class="sechead"><h2>Related services</h2><p><a href="/services">All services →</a></p></div><div class="related">{nxt}</div></div></section>
+{cta_band(f"Talk about {s['name']}", service=s['name'])}"""
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"],
+              "description": s["lede"], "provider": {"@id": f"{SITE}/#org"}, "url": f"{SITE}/services/{s['slug']}",
+              "areaServed": ORG["areaServed"], "audience": {"@type": "BusinessAudience", "name": "; ".join(s["who"])}}
+    page(f"/services/{s['slug']}", f"{s['name']} | FiveV", s["lede"][:155].rsplit(" ", 1)[0] + ".", body, schema=[ld, svc_ld], priority="0.8")
+
+
+def track_record():
+    cr, ld = crumbs([("Track record", "/track-record")])
+    r = part("results")
+    r = r.replace("<details>", "<details open>").replace('<div class="sechead"><h2>Track record</h2>', '<div class="sechead" hidden><h2>Track record</h2>')
+    body = f"""<section class="band pagehero"><div class="wrap">{cr}<h1>Track record</h1>
+<p class="lead">More than 20 years of data, analytics and AI programmes, led as a data and AI executive. Clients are not named; details are shared under NDA on request.</p></div></section>
+{r.replace('class="band tint"','class="band"')}
+{cta_band()}"""
+    page("/track-record", "Track record: data and AI results | FiveV",
+         "20+ years of data and AI leadership: a $100M+ revenue opportunity enabled by data, 40% productivity from AI automation, and agentic software delivery.",
+         body, schema=[ld], priority="0.8")
+
+
+def scorecard():
+    cr, ld = crumbs([("AI readiness scorecard", "/scorecard")])
+    sec = part("scorecard")
+    inner = sec[sec.index('<div class="score">'):sec.rindex("</div></section>")]
+    inner = inner.replace('<a class="btn" href="#contact" id="recBtn">Discuss your result</a>', "")
+    lead = """<form id="leadForm" class="leadf" hidden novalidate>
+<b>Get a written read-out</b><p>We'll send a short read-out of your result and the first step we'd take, within one business day.</p>
+<label for="lnm">Name<input id="lnm" name="name" autocomplete="name" required></label>
+<label for="lem">Work email<input id="lem" name="email" type="email" autocomplete="email" required></label>
+<label for="lco">Company<input id="lco" name="company" autocomplete="organization" required></label>
+<label for="lnote">Anything we should know? (optional)<textarea id="lnote" rows="2" maxlength="800"></textarea></label>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="lweb">Website<input id="lweb" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Send me the read-out</button><p class="sent" id="leadOut" aria-live="polite"></p></form>"""
+    inner = inner.replace('<button class="reset" type="button" id="reset">Clear answers</button>', '<button class="reset" type="button" id="reset">Clear answers</button>' + lead)
+    body = f"""<section class="band pagehero"><div class="wrap">{cr}<h1>AI readiness scorecard</h1>
+<p class="lead">Ten questions, five minutes. See where you stand on AI strategy, enablement and governance, and which gap to close first. Your answers stay in your browser unless you ask for a read-out.</p></div></section>
+<section class="band tint" id="scorecard"><div class="wrap">{inner}</div></section>"""
+    quiz = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FiveV AI readiness scorecard", "url": f"{SITE}/scorecard",
+            "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "description": "A free 10-question AI readiness assessment covering AI strategy, enablement and governance.", "provider": {"@id": f"{SITE}/#org"}}
+    page("/scorecard", "Free AI readiness scorecard | FiveV",
+         "Free 10-question AI readiness assessment. Score your AI strategy, enablement and governance and see which gap to close first.",
+         body, schema=[ld, quiz], scripts=("scorecard",), bubble=False, priority="0.9")
+
+
+def contact():
+    cr, ld = crumbs([("Contact", "/contact")])
+    sec = part("contact")
+    inner = sec[sec.index('<div class="wrap contact">'):sec.rindex("</section>")]
+    inner = inner.replace("<h2>Start with a 30-minute AI briefing</h2>", "")
+    opts = "".join(f"<option>{esc(s['name'])}</option>" for s in SERVICES)
+    inner = re.sub(r'<select id="pr" name="practice">.*?</select>',
+                   f'<select id="pr" name="practice">{opts}<option>Not sure yet</option></select>', inner, flags=re.S)
+    body = f"""<section class="band pagehero"><div class="wrap">{cr}<h1>Book a 30-minute AI briefing</h1>
+<p class="lead">A focused conversation with the principal, not a sales team. Bring your AI ideas, stalled pilots or board questions.</p></div></section>
+<section class="band tint">{inner}</section>
+{bands([part('faq')], first_tint=False)}"""
+    page("/contact", "Book an AI briefing | FiveV",
+         "Book a 30-minute AI briefing with FiveV. Reply within one business day; fixed-scope proposal within a week if it's a fit.",
+         body, schema=[ld, faq_schema()], bubble=False, priority="0.8")
+
+
+# ---------------------------------------------------------------- insights
 def normalise(md):
-    """Turn bold-only lines into headings and give lists the blank line Markdown needs."""
     out = []
     for line in md.splitlines():
         s = line.strip()
@@ -106,61 +367,91 @@ def normalise(md):
     return "\n".join(out)
 
 
-def build_articles():
-    (PUB / "insights").mkdir(exist_ok=True)
+def itags(a):
+    return "".join(f'<span class="itag">{esc(t)}</span>' for t in a["tags"])
+
+
+def insights():
     for a in ARTICLES:
-        content = markdown.markdown(normalise(a["content"]), extensions=["sane_lists"])
+        cr, ld = crumbs([("Insights", "/insights"), (a["title"], f"/insights/{a['slug']}")])
         iso = datetime.strptime(a["date"], "%b %d, %Y").date().isoformat()
-        ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
-                         "datePublished": iso, "author": {"@type": "Organization", "name": "FiveV"},
-                         "publisher": {"@type": "Organization", "name": "FiveV"},
-                         "mainEntityOfPage": f"{SITE}/insights/{a['slug']}"})
-        body = f"""<article>
-<div>{tags(a)}</div>
-<h1>{html.escape(a['title'])}</h1>
-<p class="meta">{html.escape(a['date'])} · {html.escape(a['readTime'])}</p>
-{content}
-</article>
-<div class="cta"><p>Want to know which AI bets are worth funding in your business?</p><a class="btn" href="/#scorecard">Take the 5-minute AI scorecard</a></div>"""
-        out = page(f"{a['title']} | FiveV", a["summary"], f"/insights/{a['slug']}", body,
-                   extra_head=f'<script type="application/ld+json">{ld}</script>')
-        (PUB / "insights" / f"{a['slug']}.html").write_text(out, encoding="utf-8")
-
-    items = "".join(f"""<div class="item"><div>{tags(a)}</div><a href="/insights/{a['slug']}"><h3>{html.escape(a['title'])}</h3></a>
-<p>{html.escape(a['summary'])}</p><p class="meta" style="margin:0">{html.escape(a['date'])} · {html.escape(a['readTime'])}</p></div>"""
-                    for a in ARTICLES)
-    body = f"""<h1>Insights</h1>
-<p style="max-width:62ch;margin-bottom:32px">Practical notes on AI strategy, agentic systems and AI governance, from building them in real enterprises.</p>
-<div class="list">{items}</div>"""
-    (PUB / "insights.html").write_text(
-        page("Insights | FiveV", "Practical notes on AI strategy, agentic systems and AI governance.", "/insights", body, wide=True),
-        encoding="utf-8")
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["summary"],
+               "datePublished": iso, "dateModified": iso, "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"},
+               "image": f"{SITE}/og.png", "mainEntityOfPage": f"{SITE}/insights/{a['slug']}", "keywords": ", ".join(a["tags"])}
+        content = markdown.markdown(normalise(a["content"]), extensions=["sane_lists"])
+        body = f"""<section class="band"><div class="wrap narrow"><article class="prose">{cr}<div>{itags(a)}</div>
+<h1>{esc(a['title'])}</h1><p class="imeta">{esc(a['date'])} · {esc(a['readTime'])} · FiveV</p>
+{content}</article>
+<div class="icta"><p>Which AI bets are worth funding in your business?</p><a class="btn" href="/scorecard">Take the 5-minute AI scorecard</a></div></div></section>"""
+        page(f"/insights/{a['slug']}", f"{a['title']} | FiveV", a["summary"][:158], body, schema=[ld, art], priority="0.6")
+    cr, ld = crumbs([("Insights", "/insights")])
+    items = "".join(f"""<div class="iitem"><div>{itags(a)}</div><a href="/insights/{a['slug']}"><h3>{esc(a['title'])}</h3></a>
+<p>{esc(a['summary'])}</p><p class="imeta">{esc(a['date'])} · {esc(a['readTime'])}</p></div>""" for a in ARTICLES)
+    body = f"""<section class="band pagehero"><div class="wrap">{cr}<h1>Insights</h1>
+<p class="lead">Practical notes on AI strategy, agentic systems and AI governance, from building them in real enterprises.</p></div></section>
+<section class="band tint"><div class="wrap"><div class="ilist">{items}</div></div></section>
+{cta_band()}"""
+    page("/insights", "Insights on AI strategy and governance | FiveV",
+         "Practical notes on AI strategy, agentic AI, conversational analytics and AI governance for enterprise leaders.", body, schema=[ld], priority="0.7")
 
 
-def build_static():
-    privacy = """<h1>Privacy</h1><p class="meta">Last updated: November 28, 2026</p>
+def static():
+    cr, ld = crumbs([("Privacy", "/privacy")])
+    body = f"""<section class="band"><div class="wrap narrow prose">{cr}<h1>Privacy</h1><p class="imeta">Last updated: November 28, 2026</p>
 <p>This policy covers the FiveV website at fivev.io. The Civic Report SMS service has its own <a href="https://civic-report-afcfa.web.app/privacy">privacy policy</a>.</p>
-<h2>What we collect</h2><p>When you send the contact form, we receive the name, work email, company, practice of interest and message you enter. The AI readiness scorecard runs entirely in your browser; your answers are not sent to us unless you choose to include them in a message.</p>
+<h2>What we collect</h2><p>When you send the contact form, we receive the name, work email, company, service of interest and message you enter. The AI readiness scorecard runs in your browser; your answers are only sent to us if you ask for a written read-out.</p>
 <h2>How we use it</h2><p>Only to reply to your request and, if you engage FiveV, to run that engagement. We do not sell your information, and we do not add you to marketing lists without asking.</p>
-<h2>Service providers</h2><p>The site is hosted on Google Firebase. Form messages are delivered by email through our mail provider, Hostinger. Fonts are served by Google Fonts.</p>
+<h2>Service providers</h2><p>The site is hosted on Google Firebase. Messages are delivered by email through our mail provider, Hostinger. Fonts are served by Google Fonts.</p>
 <h2>Retention and your choices</h2><p>We keep enquiry emails for as long as they are needed to respond and for ordinary business records. To ask what we hold about you, or to have it deleted, email support@fivev.io.</p>
 <h2>Cookies</h2><p>The site sets no cookies of its own and uses no advertising or tracking scripts.</p>
-<h2>Contact</h2><p>support@fivev.io</p>"""
-    (PUB / "privacy.html").write_text(page("Privacy | FiveV", "How FiveV handles information sent through fivev.io.", "/privacy", privacy), encoding="utf-8")
-    nf = """<h1>That page has moved</h1><p>The FiveV site has been rebuilt, and this address is no longer in use.</p><p><a class="btn" href="/">Go to the home page</a></p>"""
-    (PUB / "404.html").write_text(page("Page not found | FiveV", "Page not found.", "/404", nf, noindex=True), encoding="utf-8")
+<h2>Contact</h2><p>support@fivev.io</p></div></section>"""
+    page("/privacy", "Privacy | FiveV", "How FiveV handles information sent through fivev.io.", body, schema=[ld], priority="0.2")
+    body = """<section class="band pagehero"><div class="wrap"><h1>That page has moved</h1><p class="lead">The FiveV site has been rebuilt. Try one of these:</p>
+<div class="cta"><a class="btn" href="/">Home</a><a class="btn ghost" href="/services">Services</a><a class="btn ghost" href="/insights">Insights</a></div></div></section>"""
+    page("/404", "Page not found | FiveV", "Page not found.", body, noindex=True)
 
 
-def build_sitemap():
-    urls = ["/", "/insights", "/privacy"] + [f"/insights/{a['slug']}" for a in ARTICLES]
-    body = "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
-    (PUB / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n',
-        encoding="utf-8")
+def seo_files():
+    urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for p, pr in SITEMAP)
+    (PUB / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+            "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
+    robots = "# Search engines and AI assistants are welcome to read and cite this site.\n" + "".join(
+        f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://fivev.io/sitemap.xml\n"
+    (PUB / "robots.txt").write_text(robots, encoding="utf-8")
+    svc = "\n".join(f"- [{s['name']}]({SITE}/services/{s['slug']}): {s['one']} ({s['short']})" for s in SERVICES)
+    arts = "\n".join(f"- [{a['title']}]({SITE}/insights/{a['slug']}): {a['summary']}" for a in ARTICLES)
+    llms = f"""# FiveV
+
+> FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance consulting. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
+
+Point of view: most companies should fund three AI projects, not thirty. FiveV tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
+
+Track record (clients unnamed): a $100M+ revenue opportunity enabled by the data platform behind the industry's first addressable advertising system; 40% operational productivity from AI automation; an AI-native, agentic software delivery framework; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
+
+Build work is done by the client's team or a vetted best-shore delivery team (onshore, nearshore or offshore), with one senior lead accountable. FiveV takes no vendor commissions. Contact: support@fivev.io or {SITE}/contact.
+
+## Services
+{svc}
+
+## Key pages
+- [Home]({SITE}/): what FiveV does, point of view, track record and FAQ
+- [Services]({SITE}/services): all services and the Start, Build, Lead path
+- [Track record]({SITE}/track-record): case studies and credentials
+- [AI readiness scorecard]({SITE}/scorecard): free 10-question assessment
+- [Contact]({SITE}/contact): book a 30-minute AI briefing
+
+## Insights
+{arts}
+"""
+    (PUB / "llms.txt").write_text(llms, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    build_articles()
-    build_static()
-    build_sitemap()
-    print(f"Built {len(ARTICLES)} articles, insights index, privacy, 404 and sitemap.")
+    for old in ("insights.html",):
+        (PUB / old).unlink(missing_ok=True)
+    home(); services_index()
+    for s in SERVICES:
+        service_page(s)
+    track_record(); scorecard(); contact(); insights(); static(); seo_files()
+    print(f"Built {len(SITEMAP)} indexable pages, sitemap, robots.txt and llms.txt.")

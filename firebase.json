@@ -3,29 +3,113 @@
     "public": "public",
     "cleanUrls": true,
     "trailingSlash": false,
-    "ignore": ["firebase.json", "**/.*"],
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ],
     "redirects": [
-      { "source": "/civicreport/sms", "destination": "https://civic-report-afcfa.web.app/sms", "type": 301 },
-      { "source": "/civicreport/terms", "destination": "https://civic-report-afcfa.web.app/terms", "type": 301 },
-      { "source": "/civicreport/privacy", "destination": "https://civic-report-afcfa.web.app/privacy", "type": 301 },
-      { "source": "/civicreport", "destination": "https://civic-report-afcfa.web.app/sms", "type": 301 },
-      { "source": "/contact", "destination": "/#contact", "type": 301 },
-      { "source": "/privacy-policy", "destination": "/privacy", "type": 301 },
-      { "source": "/terms", "destination": "/privacy", "type": 301 }
+      {
+        "source": "/civicreport/sms",
+        "destination": "https://civic-report-afcfa.web.app/sms",
+        "type": 301
+      },
+      {
+        "source": "/civicreport/terms",
+        "destination": "https://civic-report-afcfa.web.app/terms",
+        "type": 301
+      },
+      {
+        "source": "/civicreport/privacy",
+        "destination": "https://civic-report-afcfa.web.app/privacy",
+        "type": 301
+      },
+      {
+        "source": "/civicreport",
+        "destination": "https://civic-report-afcfa.web.app/sms",
+        "type": 301
+      },
+      {
+        "source": "/privacy-policy",
+        "destination": "/privacy",
+        "type": 301
+      },
+      {
+        "source": "/terms",
+        "destination": "/privacy",
+        "type": 301
+      },
+      {
+        "source": "/scorecard.html",
+        "destination": "/scorecard",
+        "type": 301
+      }
     ],
     "rewrites": [
-      { "source": "/api/contact", "function": { "functionId": "contact", "region": "us-central1" } }
+      {
+        "source": "/api/contact",
+        "function": {
+          "functionId": "contact",
+          "region": "us-central1"
+        }
+      }
     ],
     "headers": [
-      { "source": "**", "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-      ]},
-      { "source": "**/*.@(png|svg)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(png|svg)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/llms.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          }
+        ]
+      }
     ]
   },
   "functions": [
-    { "source": "functions", "codebase": "default", "runtime": "nodejs22", "ignore": ["node_modules", ".git", "*.log"] }
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log"
+      ]
+    }
   ]
 }

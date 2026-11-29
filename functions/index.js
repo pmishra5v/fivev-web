@@ -19,7 +19,7 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 const PRACTICES = new Set([
   "AI Bets Workshop", "AI Priorities Sprint", "AI Strategy", "AI Enablement",
-  "AI Governance", "Fractional Chief AI Officer", "Not sure yet",
+  "AI Governance", "Fractional Chief AI Officer", "AI for the Board", "Not sure yet", "AI scorecard",
 ]);
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 

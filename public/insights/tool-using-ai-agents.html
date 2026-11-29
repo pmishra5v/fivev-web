@@ -1,62 +1,36 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems | FiveV</title>
-<meta name="description" content="Language models are powerful reasoners but can&#x27;t act in the real world. Tool-using agents bridge this gap—they reason about problems, call APIs and functions, and execute decisions in enterprise systems.">
+<meta name="description" content="Language models are powerful reasoners but can&#x27;t act in the real world. Tool-using agents bridge this gap—they reason about problems, call APIs and functions,">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fivev.io/insights/tool-using-ai-agents">
 <link rel="icon" href="/brand/logo.png" type="image/png"><link rel="apple-touch-icon" href="/brand/logo.png">
-<meta property="og:type" content="website"><meta property="og:title" content="Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems | FiveV">
-<meta property="og:description" content="Language models are powerful reasoners but can&#x27;t act in the real world. Tool-using agents bridge this gap—they reason about problems, call APIs and functions, and execute decisions in enterprise systems."><meta property="og:url" content="https://fivev.io/insights/tool-using-ai-agents">
-<meta property="og:image" content="https://fivev.io/og.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tool-Using AI Agents \u2014 The Bridge Between LLMs and Enterprise Systems", "datePublished": "2026-01-29", "author": {"@type": "Organization", "name": "FiveV"}, "publisher": {"@type": "Organization", "name": "FiveV"}, "mainEntityOfPage": "https://fivev.io/insights/tool-using-ai-agents"}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="FiveV">
+<meta property="og:url" content="https://fivev.io/insights/tool-using-ai-agents">
+<meta property="og:title" content="Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems | FiveV">
+<meta property="og:description" content="Language models are powerful reasoners but can&#x27;t act in the real world. Tool-using agents bridge this gap—they reason about problems, call APIs and functions,">
+<meta property="og:image" content="https://fivev.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#121212,#eef2f6);--mute:light-dark(#4a535a,#a9b6c2);--rule:light-dark(#d4dde2,#283544);--panel:light-dark(#e8eefb,#162233);--acc:light-dark(#2563eb,#6d9cff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
-nav{border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
-.navin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
-.brand img{height:32px;width:auto}
-.tab{display:inline-block;width:14px;height:22px;background:var(--acc)}
-.navin .sp{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.navin .sp a{color:var(--mute);text-decoration:none;font-size:15px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
-main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
-main.wide{max-width:1240px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px}
-h2{font-size:24px;margin:36px 0 8px}
-h3{font-size:20px;margin:0 0 6px}
-p,li{color:var(--mute)}
-a{color:var(--ink)}
-.meta{font-size:14px;color:var(--mute);margin-bottom:28px}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-right:10px}
-article strong{color:var(--ink)}
-article blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--acc)}
-article code{font-size:15px;background:var(--panel);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
-article pre{overflow-x:auto;background:var(--panel);padding:14px}
-.list{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.item{padding:24px 28px 26px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
-.item:nth-child(even){padding-left:28px;border-left:1px solid var(--rule)}
-.item a{text-decoration:none}
-.item a:hover h3{text-decoration:underline}
-.item p{font-size:15px;margin:0}
-.cta{margin-top:48px;padding:24px;border:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.cta p{margin:0;color:var(--ink);font-weight:600}
-footer{border-top:1px solid var(--rule);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
-footer div{max-width:1240px;margin:0 auto;display:flex;gap:18px;flex-wrap:wrap}
-footer a{color:var(--mute)}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}.item:nth-child(even){padding-left:0;border-left:0}.navin .sp a:not(.btn){display:none}}</style></head><body>
-<nav><div class="navin"><a class="brand" href="/"><img src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a>
-<div class="sp"><a href="/#services">Services</a><a href="/#results">Results</a><a href="/insights">Insights</a><a href="/#scorecard" style="color:var(--acc);font-weight:600">Free AI scorecard</a><a class="btn" href="/#contact">Book a briefing</a></div></div></nav>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://fivev.io/#org", "name": "FiveV", "url": "https://fivev.io/", "logo": "https://fivev.io/brand/logo.png", "image": "https://fivev.io/og.png", "slogan": "Pick it. Prove it. Govern it.", "description": "FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Engagements are led by an operator who has held the Chief Data & AI Officer seat.", "email": "support@fivev.io", "areaServed": [{"@type": "Country", "name": "United States"}, "Worldwide (remote)"], "knowsAbout": ["AI strategy", "AI governance", "AI enablement", "Agentic AI", "Generative AI", "AI readiness", "Responsible AI", "NIST AI Risk Management Framework", "ISO/IEC 42001", "EU AI Act", "Data platforms", "Fractional Chief AI Officer"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fivev.io/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://fivev.io/insights"}, {"@type": "ListItem", "position": 3, "name": "Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems", "item": "https://fivev.io/insights/tool-using-ai-agents"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems", "description": "Language models are powerful reasoners but can't act in the real world. Tool-using agents bridge this gap—they reason about problems, call APIs and functions, and execute decisions in enterprise systems.", "datePublished": "2026-01-29", "dateModified": "2026-01-29", "author": {"@id": "https://fivev.io/#org"}, "publisher": {"@id": "https://fivev.io/#org"}, "image": "https://fivev.io/og.png", "mainEntityOfPage": "https://fivev.io/insights/tool-using-ai-agents", "keywords": "Multi-Agent Systems"}</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<nav><div class="navin">
+<a class="brand" href="/" aria-label="FiveV home"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a>
+<div class="links"><details class="dd"><summary>Services</summary><div class="ddm">
+<a href="/services" class="all">All services</a>
+<span>Start</span><a href="/services/ai-bets-workshop">AI Bets Workshop</a><a href="/services/ai-priorities-sprint">AI Priorities Sprint</a><a href="/services/ai-for-the-board">AI for the Board</a><span>Build</span><a href="/services/ai-strategy">AI Strategy</a><a href="/services/ai-enablement">AI Enablement</a><a href="/services/ai-governance">AI Governance</a><span>Lead</span><a href="/services/fractional-chief-ai-officer">Fractional Chief AI Officer</a></div></details><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard" class="free">Free AI scorecard</a></div>
+<a class="btn" href="/contact">Book a briefing</a>
+</div></nav>
 <main>
-<article>
-<div><span class="tag">Multi-Agent Systems</span></div>
-<h1>Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems</h1>
-<p class="meta">Jan 29, 2026 · 5 min read</p>
+<section class="band"><div class="wrap narrow"><article class="prose"><p class="crumbs"><a href="/">Home</a> / <a href="/insights">Insights</a> / <span>Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems</span></p><div><span class="itag">Multi-Agent Systems</span></div>
+<h1>Tool-Using AI Agents — The Bridge Between LLMs and Enterprise Systems</h1><p class="imeta">Jan 29, 2026 · 5 min read · FiveV</p>
 <h2>The Limitation of "Pure" LLMs</h2>
 <p>A Large Language Model (LLM) is a brain in a jar. It can write a sonnet or solve a coding problem, but it cannot <em>check your inventory</em>. It cannot <em>send an email</em>. It is disconnected from reality.</p>
 <p><strong>Tool-Using Agents</strong> bridge this gap. They are the hands that allow the brain to touch the world.</p>
@@ -95,9 +69,17 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <h2>Error Handling</h2>
 <p>APIs fail. Databases timeout. A robust agent includes <strong>Retry Logic</strong>. If a tool call fails, the agent reads the error message ("Connection Timeout") and decides whether to retry or escalate to a human. It doesn't just crash.</p>
 <h2>Conclusion</h2>
-<p>Tool-using agents transform LLMs from chatty novelties into functional enterprise software. They are the middleware of the future, connecting the reasoning power of AI with the transactional power of your existing systems.</p>
-</article>
-<div class="cta"><p>Want to know which AI bets are worth funding in your business?</p><a class="btn" href="/#scorecard">Take the 5-minute AI scorecard</a></div>
+<p>Tool-using agents transform LLMs from chatty novelties into functional enterprise software. They are the middleware of the future, connecting the reasoning power of AI with the transactional power of your existing systems.</p></article>
+<div class="icta"><p>Which AI bets are worth funding in your business?</p><a class="btn" href="/scorecard">Take the 5-minute AI scorecard</a></div></div></section>
 </main>
-<footer><div><span>© 2026 FiveV</span><a href="/">Home</a><a href="/insights">Insights</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><span>support@fivev.io</span></div></footer>
-</body></html>
+<footer>
+<div class="foot">
+<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">Pick it. Prove it. Govern it.</p><p>Senior-led AI strategy, enablement and governance. Fund the few AI bets that pay, get them into production, and keep them under control.</p></div>
+<div class="col"><h4>Services</h4><a href="/services/ai-bets-workshop">AI Bets Workshop</a><a href="/services/ai-priorities-sprint">AI Priorities Sprint</a><a href="/services/ai-for-the-board">AI for the Board</a><a href="/services/ai-strategy">AI Strategy</a><a href="/services/ai-enablement">AI Enablement</a><a href="/services/ai-governance">AI Governance</a><a href="/services/fractional-chief-ai-officer">Fractional Chief AI Officer</a></div>
+<div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
+</div>
+<p class="copy">© 2026 FiveV. All rights reserved.</p>
+</footer>
+<a class="bubble" href="/scorecard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Free AI scorecard</span></a>
+</body>
+</html>

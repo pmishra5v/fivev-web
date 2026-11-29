@@ -4,14 +4,15 @@ The FiveV website: senior-led AI strategy, enablement and governance.
 Static pages on **Firebase Hosting**, a contact-form **Cloud Function** that emails through the existing Hostinger mailbox, and automatic deploys from GitHub Actions.
 
 ```
-public/              the website (what visitors see)
-  index.html         homepage, edited by hand
-  insights/          article pages (generated)
-  brand/             logos (imported from the old site on the first deploy)
-content/insights.json  article text in Markdown, the source for /insights
-scripts/build.py     regenerates insights, privacy, 404 and sitemap
-functions/index.js   contact form → email via smtp.hostinger.com
-firebase.json        hosting config, redirects from old URLs, /api/contact route
+src/partials/*.html    homepage sections and shared visuals (hero, problems, services path,
+                       results, scorecard, faq, contact, funnel, weeks, ladder)
+content/insights.json  article text in Markdown
+scripts/build.py       builds every page: home, /services + 7 service pages, /track-record,
+                       /scorecard, /contact, /insights, /privacy, 404, sitemap, robots.txt, llms.txt
+public/assets/         site.css, site.js (menu, contact form), map.js, scorecard.js
+public/brand/          logos
+functions/index.js     contact and scorecard forms → email via smtp.hostinger.com
+firebase.json          hosting config, redirects from old URLs, /api/contact route
 .github/workflows/deploy.yml   deploys on every push to main
 ```
 
@@ -68,8 +69,19 @@ GitHub → **Actions → Deploy to Firebase → Run workflow**. When it finishes
 4. SSL is issued automatically, usually within an hour (up to 24 hours).
 
 ## Editing
-- **Homepage:** edit `public/index.html`, commit, push. Live in about two minutes.
-- **Articles:** edit or add an entry in `content/insights.json` (Markdown in `content`), then `pip install markdown && python3 scripts/build.py`, commit, push.
+Change the source, then rebuild and push:
+```
+pip install markdown
+python3 scripts/build.py
+git add -A && git commit -m "..." && git push
+```
+- **Service pages, track record, scorecard and contact copy:** `scripts/build.py` (the SERVICES list near the top).
+- **Homepage sections:** `src/partials/*.html`.
+- **Articles:** `content/insights.json`.
+- **Styles and scripts:** `public/assets/`.
+
+## SEO and AI search
+Every page has its own title, description, canonical URL and Open Graph tags, plus JSON-LD (ProfessionalService on every page; Service, BreadcrumbList, FAQPage, Article, WebApplication where relevant). `sitemap.xml` is regenerated with each build. `robots.txt` explicitly allows search engines and AI assistants (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and others). `llms.txt` gives AI assistants a plain-text summary of FiveV, its services and articles.
 
 ## Redirects kept from the old site
 `/civicreport/sms` (and `/terms`, `/privacy` under it) → Civic Report's Firebase pages · `/contact` → `/#contact` · `/privacy-policy` → `/privacy` · old `/insights/<slug>` URLs are unchanged.
