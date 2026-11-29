@@ -42,6 +42,11 @@
         "source": "/scorecard.html",
         "destination": "/scorecard",
         "type": 301
+      },
+      {
+        "source": "/services/ai-bets-workshop",
+        "destination": "/services/ai-portfolio-workshop",
+        "type": 301
       }
     ],
     "rewrites": [

@@ -57,20 +57,20 @@ def part(name):
 
 # ---------------------------------------------------------------- services data
 SERVICES = [
-    dict(slug="ai-bets-workshop", stage="Start", name="AI Bets Workshop", short="Half day",
-         title="AI Bets Workshop: pick the three AI projects worth funding",
+    dict(slug="ai-portfolio-workshop", stage="Start", name="AI Portfolio Workshop", short="Half day",
+         title="AI Portfolio Workshop: thirty AI ideas in, three funded projects out",
          lede="Half a day with your leadership team. Every AI idea, pilot and vendor pitch faces four tests, and you leave with the three worth funding and a clear reason for every no.",
          one="Your leadership team narrows every AI idea to the three worth funding.",
          who=["Leadership teams with more AI ideas and pilots than budget", "CEOs who need one agreed AI agenda across the executive team", "Companies about to sign a large AI platform contract"],
-         get=["A ranked shortlist of three AI bets", "A one-page charter per bet: problem, fix, owner, 90-day measure, risk tier and stop rule", "A parked list, with the reason each idea waits", "A clear next step for each funded bet"],
+         get=["A ranked shortlist of the three AI projects to fund", "A one-page charter per project: problem, fix, owner, 90-day measure, risk tier and stop rule", "A parked list, with the reason each idea waits", "A clear next step for each funded project"],
          facts=[("Format", "Half day, on site or remote"), ("Who attends", "CEO and executive team, 6 to 12 people"), ("Preparation", "One list of current AI ideas, pilots and proposals"), ("Fee", "Fixed")],
          how=("Four tests, thirty ideas in, three out", "funnel")),
     dict(slug="ai-priorities-sprint", stage="Start", name="AI Priorities Sprint", short="3 weeks",
          title="AI Priorities Sprint: a funded AI roadmap in three weeks",
-         lede="A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI bets to fund, which to stop, and what controls each one needs.",
-         one="Opportunity map, ROI cases, a 12-month roadmap and a risk tier for each funded bet.",
+         lede="A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI projects to fund, which to stop, and what controls each one needs.",
+         one="Opportunity map, ROI cases, a 12-month roadmap and a risk tier for each funded project.",
          who=["Companies ready to commit budget to AI this year", "Leaders who need a board-ready AI plan", "Teams with pilots that never reached production"],
-         get=["An opportunity map of every AI idea, scored on value, data readiness and risk", "ROI cases for the top three", "A 12-month roadmap with owners and success measures", "A governance tier for each funded bet", "A board-ready readout"],
+         get=["An opportunity map of every AI idea, scored on value, data readiness and risk", "ROI cases for the top three", "A 12-month roadmap with owners and success measures", "A governance tier for each funded project", "A board-ready readout"],
          facts=[("Duration", "3 weeks"), ("Fee", "Fixed, agreed before work starts"), ("Led by", "The principal, throughout"), ("You keep", "Map, ROI cases, roadmap and governance starter kit")],
          how=("Week by week", "weeks")),
     dict(slug="ai-for-the-board", stage="Start", name="AI for the Board", short="90 min",
@@ -137,7 +137,7 @@ def footer():
     svc = "".join(f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES)
     return f"""<footer>
 <div class="foot">
-<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">{TAGLINE}</p><p>Senior-led AI strategy, enablement and governance. Fund the few AI bets that pay, get them into production, and keep them under control.</p></div>
+<div class="col"><a class="brand" href="/" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" width="32" height="32">FiveV</a><p class="tagline">{TAGLINE}</p><p>Senior-led AI strategy, enablement and governance. Fund the few AI projects that pay, get them into production, and keep them under control.</p></div>
 <div class="col"><h4>Services</h4>{svc}</div>
 <div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
 </div>
@@ -231,7 +231,7 @@ def journey():
     j = part("services")
     for s in SERVICES:
         pass
-    mapping = {"#workshop": "ai-bets-workshop", "#sprint": "ai-priorities-sprint", "#board": "ai-for-the-board",
+    mapping = {"#workshop": "ai-portfolio-workshop", "#sprint": "ai-priorities-sprint", "#board": "ai-for-the-board",
                "#strategy": "ai-strategy", "#enablement": "ai-enablement", "#teardown": "ai-enablement",
                "#ai-governance": "ai-governance", "#fractional": "fractional-chief-ai-officer"}
     for a, slug in mapping.items():
@@ -263,7 +263,7 @@ def services_index():
     items = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/services/{s['slug']}", "name": s["name"]} for i, s in enumerate(SERVICES)]}
     page("/services", "AI consulting services | FiveV",
-         "AI strategy, AI enablement and AI governance services: AI Bets Workshop, AI Priorities Sprint, AI for the Board, and Fractional Chief AI Officer.",
+         "AI strategy, AI enablement and AI governance services: AI Portfolio Workshop, AI Priorities Sprint, AI for the Board, and Fractional Chief AI Officer.",
          body, schema=[ld, items], priority="0.9")
 
 
@@ -275,7 +275,7 @@ def service_page(s):
     how = ""
     if s["how"]:
         h2, visual = s["how"]
-        extra = ('<p class="note" style="margin-top:10px">Illustrative counts. Each funded bet gets a one-page charter.</p>' if visual == "funnel" else
+        extra = ('<p class="note" style="margin-top:10px">Illustrative counts. Each funded project gets a one-page charter.</p>' if visual == "funnel" else
                  '<p class="std">Aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.</p>' if visual == "ladder" else "")
         how = f'<section class="band tint"><div class="wrap"><div class="sechead"><h2>{esc(h2)}</h2><p></p></div>{part(visual)}{extra}</div></section>'
     related = [x for x in SERVICES if x["slug"] != s["slug"]][:0]
@@ -307,7 +307,7 @@ def track_record():
 {r.replace('class="band tint"','class="band"')}
 {cta_band()}"""
     page("/track-record", "Track record: data and AI results | FiveV",
-         "20+ years of data and AI leadership: a $100M+ revenue opportunity enabled by data, 40% productivity from AI automation, and agentic software delivery.",
+         "20+ years of data and AI leadership: a $100M+ revenue opportunity enabled by data, 40% productivity from agentic workflows, and AI-native software delivery.",
          body, schema=[ld], priority="0.8")
 
 
@@ -382,7 +382,7 @@ def insights():
         body = f"""<section class="band"><div class="wrap narrow"><article class="prose">{cr}<div>{itags(a)}</div>
 <h1>{esc(a['title'])}</h1><p class="imeta">{esc(a['date'])} · {esc(a['readTime'])} · FiveV</p>
 {content}</article>
-<div class="icta"><p>Which AI bets are worth funding in your business?</p><a class="btn" href="/scorecard">Take the 5-minute AI scorecard</a></div></div></section>"""
+<div class="icta"><p>Which AI projects are worth funding in your business?</p><a class="btn" href="/scorecard">Take the 5-minute AI scorecard</a></div></div></section>"""
         page(f"/insights/{a['slug']}", f"{a['title']} | FiveV", a["summary"][:158], body, schema=[ld, art], priority="0.6")
     cr, ld = crumbs([("Insights", "/insights")])
     items = "".join(f"""<div class="iitem"><div>{itags(a)}</div><a href="/insights/{a['slug']}"><h3>{esc(a['title'])}</h3></a>
@@ -427,7 +427,7 @@ def seo_files():
 
 Point of view: most companies should fund three AI projects, not thirty. FiveV tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
-Track record (clients unnamed): a $100M+ revenue opportunity enabled by the data platform behind the industry's first addressable advertising system; 40% operational productivity from AI automation; an AI-native, agentic software delivery framework; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
+Track record (clients unnamed): architected the data platform behind the industry's first addressable advertising system, which enabled a $100M+ revenue opportunity; agentic solutions orchestrating people and AI agents across enterprise workflows, raising operational productivity 40%; an AI-native software delivery framework in which specialised agents take work from product intent to tested release; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
 
 Build work is done by the client's team or a vetted best-shore delivery team (onshore, nearshore or offshore), with one senior lead accountable. FiveV takes no vendor commissions. Contact: support@fivev.io or {SITE}/contact.
 
