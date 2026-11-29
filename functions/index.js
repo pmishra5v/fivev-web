@@ -63,7 +63,7 @@ exports.contact = onRequest(
       host: "smtp.hostinger.com",
       port: 465,
       secure: true,
-      auth: { user: SMTP_USER, pass: SMTP_PASS.value() },
+      auth: { user: SMTP_USER, pass: SMTP_PASS.value().trim() },
     });
 
     try {
@@ -85,7 +85,7 @@ exports.contact = onRequest(
       });
       return res.status(200).json({ ok: true });
     } catch (err) {
-      logger.error("Contact email failed", { message: err.message });
+      logger.error("Contact email failed", { message: err.message, code: err.code, responseCode: err.responseCode, response: err.response, command: err.command });
       return res.status(502).json({ ok: false, error: "We couldn't send your request. Please email support@fivev.io." });
     }
   }
