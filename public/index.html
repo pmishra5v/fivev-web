@@ -137,6 +137,34 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 .srow .sf{font-size:14px;font-weight:600;white-space:nowrap}
 .srow .sa{color:var(--red);font-weight:600}
 .srow:hover strong{color:var(--red)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prob{background:var(--bg);border:1px solid var(--rule);padding:24px;display:flex;flex-direction:column;gap:14px}
+.ic{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--red) 12%,transparent);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prob .q{font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.3;font-weight:600}
+.prob .fix{margin-top:auto;font-size:15px;display:flex;gap:10px;align-items:baseline;padding-top:12px;border-top:1px solid var(--rule)}
+.prob .fix b{font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:2px 8px;border-radius:2px}
+.journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.jcol{border-top:4px solid var(--red);background:var(--panel);padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.jcol:nth-child(2){border-top-color:var(--slate)}
+.jcol:nth-child(3){border-top-color:var(--ink)}
+.jh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.jh i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.jh b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.1}
+.jh span{font-size:14px;color:var(--mute)}
+.jit{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);padding:12px 14px;text-decoration:none;border:1px solid var(--rule);min-height:48px}
+.jit span{font-weight:600;font-size:15px}
+.jit em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;background:var(--panel);padding:2px 8px;border-radius:10px}
+.jit:hover{border-color:var(--red)}
+.jit:hover span{color:var(--red)}
+.jnote{font-size:14px;color:var(--mute);margin-top:6px}
+.case .lbl{font-size:14px;color:var(--mute);margin-top:-6px}
+.case .one{font-size:16px;color:var(--ink)}
+.case details{border:0;padding:0}
+.case details summary{font:600 14px Inter,system-ui,sans-serif;color:var(--red);justify-content:flex-start;gap:6px;min-height:32px;align-items:center}
+.case details summary::after{content:"+";font-size:16px;font-family:Inter,sans-serif}
+.case details[open] summary::after{content:"–"}
+.case details dl{margin-top:8px}
 .offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
 .offer .b{color:var(--mute);font-size:17px;margin-top:14px}
 .terms{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
@@ -206,7 +234,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 .copy{max-width:1240px;margin:22px auto 0;font-size:13px;color:var(--mute)}
 @keyframes pulse{0%{r:9;opacity:.5}100%{r:22;opacity:0}}
 .pulse{animation:pulse 2.4s ease-out infinite}
-@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}.cases>.case:nth-child(even){padding-left:0;border-left:0}.sgrp{grid-template-columns:minmax(0,1fr);gap:0}.srow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.srow .sd{grid-column:1/-1;grid-row:2}.srow .sa{display:none}.exhibit,.score,.offer,.sechead,.gov,.contact{grid-template-columns:minmax(0,1fr)}.verdict{border-left:0;border-top:1px solid var(--rule);padding-left:0}.cols3{grid-template-columns:minmax(0,1fr)}.cols3>*,.cols3>*+*{border-left:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.res{position:static}.wkopts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.probs,.journey{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:minmax(0,1fr)}.cases>.case:nth-child(even){padding-left:0;border-left:0}.sgrp{grid-template-columns:minmax(0,1fr);gap:0}.srow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.srow .sd{grid-column:1/-1;grid-row:2}.srow .sa{display:none}.exhibit,.score,.offer,.sechead,.gov,.contact{grid-template-columns:minmax(0,1fr)}.verdict{border-left:0;border-top:1px solid var(--rule);padding-left:0}.cols3{grid-template-columns:minmax(0,1fr)}.cols3>*,.cols3>*+*{border-left:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.res{position:static}.wkopts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.proofbar{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}nav .btn{margin-left:auto;padding:0 14px}.fig{aspect-ratio:auto;height:320px}.qrow{grid-template-columns:minmax(0,1fr)}.frac{grid-template-columns:minmax(0,1fr)}.seat{grid-template-columns:minmax(0,1fr)}.seat div+div{border-left:0;padding-left:0}.row2{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.rung,.wk{grid-template-columns:minmax(0,1fr);gap:6px}.lvl{justify-self:start}.ftest{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.trk i{transition:none}}
 </style>
@@ -225,7 +253,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 <header class="band hero" id="top"><div class="wrap">
 <p class="kicker">AI Strategy · AI Enablement · AI Governance</p>
 <h1>Most companies should fund three AI projects, not thirty.</h1>
-<p class="lead">FiveV helps leadership teams pick the few AI bets that pay, get them into production, and govern them before the board asks. Every engagement is led by an operator who has held the Chief Data &amp; AI Officer seat.</p>
+<p class="lead">We help leadership teams pick the few AI bets that pay, put them into production and keep them under control. Senior-led, from first call to final readout.</p>
 <div class="cta"><a class="btn" href="#scorecard">Take the 5-minute AI scorecard</a><a class="btn ghost" href="#contact">Book a 30-minute briefing</a></div>
 <ul class="proofbar"><li><b>20+ years</b>in enterprise data and AI</li><li><b>$100M+</b>revenue opportunity enabled by data</li><li><b>40%</b>productivity from AI automation</li><li><b>CDAO</b>Chief Data &amp; AI Officer seat held</li></ul>
 <div class="exhibit" aria-label="Example AI opportunity map">
@@ -242,27 +270,29 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div></header>
 
 <section class="band tint" id="problems"><div class="wrap">
-<div class="sechead"><h2>If this sounds familiar, you're the reason FiveV exists</h2><p>These are the three situations that bring leadership teams to FiveV. Most have at least two.</p></div>
-<div class="cols3">
-<div class="sym"><p class="q">“We've run a dozen AI pilots. None of them are in production.”</p><p><b>Pilot sprawl.</b> Budget spread thin, no owners, no measures. The fix is fewer, better-chosen bets with a path to production from day one.</p></div>
-<div class="sym"><p class="q">“The board keeps asking how we control AI. We don't have a good answer.”</p><p><b>Governance gap.</b> AI in use with no inventory, policy or approval points. The fix is controls sized to risk, not a 60-page policy nobody reads.</p></div>
-<div class="sym"><p class="q">“Every vendor says their platform is the answer.”</p><p><b>Vendor noise.</b> Decisions driven by demos. The fix is an independent view with no commissions, often pointing to tools you already own.</p></div>
+<div class="sechead"><h2>Sound familiar?</h2><p>The three reasons leaders call FiveV.</p></div>
+<div class="probs">
+<div class="prob"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></span><p class="q">“A dozen AI pilots. None in production.”</p><p class="fix"><b>Fix</b>Fund fewer, better-chosen bets</p></div>
+<div class="prob"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 9v4M12 16v.5"/></svg></span><p class="q">“The board asks how we control AI.”</p><p class="fix"><b>Fix</b>Controls sized to the risk</p></div>
+<div class="prob"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><p class="q">“Every vendor says their platform is the answer.”</p><p class="fix"><b>Fix</b>Independent advice, no commissions</p></div>
 </div>
 </div></section>
 
 <section class="band" id="services"><div class="wrap">
-<div class="sechead"><h2>Services</h2><p>Eight ways to work with FiveV, from a half-day workshop to an ongoing fractional role. Most clients start with a workshop or sprint.</p></div>
-<div class="slist"><div class="sgrp"><div class="sgh"><b>Start</b><span>Decide what to fund</span></div><div class="srows"><a class="srow" href="#workshop"><strong>AI Bets Workshop</strong><span class="sd">Your leadership team narrows every AI idea to the three worth funding, each with a one-page charter.</span><span class="sf">Half day</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#sprint"><strong>AI Priorities Sprint</strong><span class="sd">Opportunity map, ROI cases, 12-month roadmap and a risk tier for each funded bet.</span><span class="sf">3 weeks, fixed fee</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#board"><strong>AI for the Board</strong><span class="sd">Directors' briefing on AI value, risk and the questions to put to management.</span><span class="sf">90 minutes</span><span class="sa" aria-hidden="true">→</span></a></div></div><div class="sgrp"><div class="sgh"><b>Build</b><span>Get it into production</span></div><div class="srows"><a class="srow" href="#strategy"><strong>AI Strategy</strong><span class="sd">Portfolio reviews, data readiness and investment cases as new ideas and vendors arrive.</span><span class="sf">4–6 weeks or quarterly</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#enablement"><strong>AI Enablement</strong><span class="sd">One use case taken from pilot to production, plus the operating model to repeat it.</span><span class="sf">8–12 weeks</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#teardown"><strong>Work Before AI teardown</strong><span class="sd">Map one process as it really runs, cut what shouldn't exist, then place AI and its checks.</span><span class="sf">1 day per process</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#ai-governance"><strong>AI Governance</strong><span class="sd">AI policy, inventory and risk tiers, approval points and board reporting.</span><span class="sf">4–6 weeks</span><span class="sa" aria-hidden="true">→</span></a></div></div><div class="sgrp"><div class="sgh"><b>Lead</b><span>Keep it on course</span></div><div class="srows"><a class="srow" href="#fractional"><strong>Fractional Chief AI Officer</strong><span class="sd">Senior AI leadership for a set number of days a month: roadmap, delivery and governance.</span><span class="sf">Monthly retainer</span><span class="sa" aria-hidden="true">→</span></a></div></div></div>
+<div class="sechead"><h2>Services</h2><p>Start small, build what works, keep it on course.</p></div>
+<div class="journey">
+<div class="jcol"><div class="jh"><i>1</i><div><b>Start</b><span>Decide what to fund</span></div></div>
+<a class="jit" href="#workshop"><span>AI Bets Workshop</span><em>Half day</em></a><a class="jit" href="#sprint"><span>AI Priorities Sprint</span><em>3 weeks</em></a><a class="jit" href="#board"><span>AI for the Board</span><em>90 min</em></a></div>
+<div class="jcol"><div class="jh"><i>2</i><div><b>Build</b><span>Get it into production</span></div></div>
+<a class="jit" href="#strategy"><span>AI Strategy</span><em>4–6 weeks</em></a><a class="jit" href="#enablement"><span>AI Enablement</span><em>8–12 weeks</em></a><a class="jit" href="#teardown"><span>Work Before AI teardown</span><em>1 day</em></a><a class="jit" href="#ai-governance"><span>AI Governance</span><em>4–6 weeks</em></a></div>
+<div class="jcol"><div class="jh"><i>3</i><div><b>Lead</b><span>Keep it on course</span></div></div>
+<a class="jit" href="#fractional"><span>Fractional Chief AI Officer</span><em>Monthly</em></a><p class="jnote">Most clients start with a workshop or sprint.</p></div>
+</div>
 </div></section>
 
 <section class="band tint" id="results"><div class="wrap">
-<div class="sechead"><h2>The experience behind the advice</h2><p>Results from more than 20 years of data, analytics and AI programmes the principal has led. Clients are not named; details are shared under NDA on request.</p></div>
-<div class="cases">
-<article class="case"><span class="tag">Addressable advertising</span><div class="n">$100M<em>+</em></div><dl><dt>Situation</dt><dd>The industry's first addressable advertising system: different ads to different households, driven by broadcast and campaign data at very high volume.</dd><dt>What was done</dt><dd>Designed the core data platform architecture and the large-scale pipelines behind targeting, campaign measurement and advertising analytics.</dd><dt>Result</dt><dd>The platform enabled a $100M+ advertising revenue opportunity.</dd></dl></article>
-<article class="case"><span class="tag">AI automation</span><div class="n">40<em>%</em></div><dl><dt>Situation</dt><dd>Skilled teams losing time to manual, repetitive work across engineering and business workflows.</dd><dt>What was done</dt><dd>Deployed AI assistants, LLM-powered agents and intelligent automation, integrated with ERP, CRM and data platforms, with KPIs agreed before launch.</dd><dt>Result</dt><dd>Operational productivity up 40%, with less manual effort.</dd></dl></article>
-<article class="case"><span class="tag">AI-native software delivery</span><div class="n">Intent<em>→</em>release</div><dl><dt>Situation</dt><dd>AI coding tools in use one developer at a time, with no consistent way to carry quality from idea to release.</dd><dt>What was done</dt><dd>Designed an AI-native delivery framework in which specialised agents handle product definition, architecture, development, testing, review and release.</dd><dt>Result</dt><dd>Reusable agentic patterns that shorten the path from experiment to production.</dd></dl></article>
-<article class="case"><span class="tag">Mergers and acquisitions</span><div class="n">Multi<em>-</em>million</div><dl><dt>Situation</dt><dd>Acquired businesses on separate systems, with no shared view of customers or performance.</dd><dt>What was done</dt><dd>Data integration and a unified analytics layer across the combined company.</dd><dt>Result</dt><dd>Multi-million-dollar value from integration and the decisions it made possible.</dd></dl></article>
-</div>
+<div class="sechead"><h2>Track record</h2><p>20+ years of data, analytics and AI programmes. Clients unnamed; details under NDA.</p></div>
+<div class="cases"><article class="case"><span class="tag">Data platform</span><div class="n">$100M<em>+</em></div><p class="lbl">revenue opportunity enabled</p><p class="one">Data platform behind the industry's first addressable advertising system.</p><details><summary>How</summary><dl><dt>Situation</dt><dd>Different ads to different households, driven by broadcast and campaign data at very high volume.</dd><dt>What was done</dt><dd>Designed the core data platform architecture and large-scale pipelines for targeting, measurement and analytics.</dd><dt>Result</dt><dd>The platform enabled a $100M+ advertising revenue opportunity.</dd></dl></details></article><article class="case"><span class="tag">AI automation</span><div class="n">40<em>%</em></div><p class="lbl">productivity gain</p><p class="one">AI assistants, agents and automation wired into ERP, CRM and data platforms.</p><details><summary>How</summary><dl><dt>Situation</dt><dd>Skilled teams losing time to manual, repetitive work.</dd><dt>What was done</dt><dd>Deployed AI assistants, LLM-powered agents and intelligent automation, with KPIs agreed before launch.</dd><dt>Result</dt><dd>Operational productivity up 40%, with less manual effort.</dd></dl></details></article><article class="case"><span class="tag">Agentic software delivery</span><div class="n">Intent<em>→</em>release</div><p class="lbl">end-to-end, agent-assisted</p><p class="one">Specialised agents carry work from product definition to release.</p><details><summary>How</summary><dl><dt>Situation</dt><dd>AI coding tools used one developer at a time, with no consistent path from idea to release.</dd><dt>What was done</dt><dd>Designed an AI-native delivery framework with agents for definition, architecture, build, testing, review and release.</dd><dt>Result</dt><dd>Reusable agentic patterns that shorten the path from experiment to production.</dd></dl></details></article><article class="case"><span class="tag">Mergers and acquisitions</span><div class="n">Multi<em>-</em>million</div><p class="lbl">value from integration</p><p class="one">One data and analytics layer across acquired businesses.</p><details><summary>How</summary><dl><dt>Situation</dt><dd>Acquired businesses on separate systems, with no shared view of customers or performance.</dd><dt>What was done</dt><dd>Data integration and a unified analytics layer across the combined company.</dd><dt>Result</dt><dd>Multi-million-dollar value from integration and the decisions it made possible.</dd></dl></details></article></div>
 <div class="seat">
 <div><span>Seat held</span><b>Chief Data &amp; AI Officer</b>, leading a global team of 30+ engineers, data scientists and analysts</div>
 <div><span>Industries</span>Banking and lending, retail and distribution, media and advertising, telecom</div>
@@ -271,7 +301,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div></section>
 
 <section class="band" id="scorecard"><div class="wrap">
-<div class="sechead"><h2>AI readiness scorecard</h2><p>Ten questions, five minutes. See where you stand on strategy, enablement and governance, and which gap to close first. Example answers are filled in; change any of them.</p></div>
+<div class="sechead"><h2>AI readiness scorecard</h2><p>Ten questions. See your gaps and where to start. Example answers are filled in.</p></div>
 <div class="score">
 <div class="qs" id="qs"></div>
 <aside class="res" aria-live="polite">
@@ -286,52 +316,44 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div></section>
 
 <section class="band tint" id="workshop"><div class="wrap">
-<div class="sechead"><h2>The AI Bets Workshop: thirty ideas in, three out</h2><p>Half a day with your leadership team. Bring every AI idea, pilot and vendor pitch on the table. Each one has to pass four tests, and most don't. You leave with the three worth funding and a reason for every no.</p></div>
+<div class="sechead"><h2>AI Bets Workshop: thirty ideas in, three out</h2><p>Half a day with your leadership team. Every idea faces four tests.</p></div>
 <div class="filter">
-<div class="ftest"><div class="fc" style="--w:100%"><b>30</b><span>ideas on the table</span></div><p><strong>Before the session</strong>Every idea, pilot and vendor proposal, collected in one list</p></div>
-<div class="ftest"><div class="fc" style="--w:67%"><b>20</b><span>pass</span></div><p><strong>Test 1. Is this the real problem?</strong>Trace the idea back to the number it should move. Many ideas treat a symptom, so fix the cause instead.</p></div>
-<div class="ftest"><div class="fc" style="--w:38%"><b>12</b><span>pass</span></div><p><strong>Test 2. Would something simpler work?</strong>Remove the step, change the rule or connect two systems first. AI only earns a place where judgement meets volume.</p></div>
-<div class="ftest"><div class="fc" style="--w:19%"><b>6</b><span>pass</span></div><p><strong>Test 3. Are the data and an owner ready?</strong>One named owner, data you can reach this quarter, and people who will actually use it.</p></div>
-<div class="ftest"><div class="fc on" style="--w:10%"><b>3</b><span>funded</span></div><p><strong>Test 4. Can we control it and stop it?</strong>A risk tier, who checks the AI's work, the one number that proves it in 90 days, and the result that would make you stop.</p></div>
+<div class="ftest"><div class="fc" style="--w:100%"><b>30</b><span>ideas on the table</span></div><p><strong>Before the session</strong>Every idea, pilot and vendor pitch in one list</p></div>
+<div class="ftest"><div class="fc" style="--w:67%"><b>20</b><span>pass</span></div><p><strong>Test 1. Is this the real problem?</strong>Trace it to the number it should move.</p></div>
+<div class="ftest"><div class="fc" style="--w:38%"><b>12</b><span>pass</span></div><p><strong>Test 2. Would something simpler work?</strong>Remove, change or connect before adding AI.</p></div>
+<div class="ftest"><div class="fc" style="--w:19%"><b>6</b><span>pass</span></div><p><strong>Test 3. Are the data and an owner ready?</strong>One owner, reachable data, real users.</p></div>
+<div class="ftest"><div class="fc on" style="--w:10%"><b>3</b><span>funded</span></div><p><strong>Test 4. Can we control it and stop it?</strong>Risk tier, a checker, a 90-day measure, a stop rule.</p></div>
 </div>
-<p class="note" style="margin-top:10px">Counts are illustrative. Each funded bet leaves with a one-page charter: problem, fix, owner, measure, risk tier and stop condition.</p>
+<p class="note" style="margin-top:10px">Illustrative counts. Each funded bet gets a one-page charter.</p>
 <div class="wkopts">
-<div><h3>AI Bets Workshop</h3><p>Leadership team, half a day, on site or remote. The fastest way to stop pilot sprawl.</p><div class="meta"><span>Format</span><b>Half day, fixed fee</b></div></div>
-<div id="teardown"><h3>Work Before AI teardown</h3><p>For one funded bet: walk the work as it really runs with the people who do it, remove the steps that shouldn't exist, then decide where AI helps and who checks it.</p><div class="meta"><span>Format</span><b>One day per process</b></div></div>
-<div id="board"><h3>AI for the board</h3><p>A briefing for directors on AI value, risk and the questions to ask management, built around your company's own AI portfolio.</p><div class="meta"><span>Format</span><b>90 minutes</b></div></div>
+<div><h3>AI Bets Workshop</h3><p>Your leadership team picks the three bets.</p><div class="meta"><span>Format</span><b>Half day</b></div></div>
+<div id="teardown"><h3>Work Before AI teardown</h3><p>Redesign one process, then place AI and its checks.</p><div class="meta"><span>Format</span><b>1 day per process</b></div></div>
+<div id="board"><h3>AI for the Board</h3><p>Directors' briefing on AI value, risk and oversight.</p><div class="meta"><span>Format</span><b>90 minutes</b></div></div>
 </div>
 </div></section>
 
 <section class="band" id="sprint"><div class="wrap offer">
 <div>
-<h2>Start here: the AI Priorities Sprint</h2>
-<p class="b">A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI bets to fund, which to stop, and what controls they need.</p>
+<h2>AI Priorities Sprint</h2>
+<p class="b">Three weeks to a funded shortlist, a roadmap and the controls to match.</p>
 <div class="terms"><span>3 weeks</span><span>Fixed fee</span><span>Led by the principal</span></div>
 <a class="btn" href="#contact">Ask about a sprint</a>
 </div>
-<div class="weeks">
-<div class="wk"><b>Week 1</b><p><strong>Collect every idea</strong>Executive interviews, a review of current pilots and vendor proposals, and a check of the data behind them.</p></div>
-<div class="wk"><b>Week 2</b><p><strong>Score and decide</strong>Each idea scored on value, data readiness and risk, then plotted on the opportunity map. ROI cases for the top three.</p></div>
-<div class="wk"><b>Week 3</b><p><strong>Commit</strong>A 12-month roadmap, owners and success measures for the funded three, the governance tier for each, and a board-ready readout.</p></div>
-<div class="wk"><b>You keep</b><p><strong>The opportunity map, ROI cases, roadmap and governance starter kit</strong>Yours to use whether or not FiveV stays on.</p></div>
+<div class="weeks"><div class="wk"><b>Week 1</b><p><strong>Collect</strong>Interviews, pilots, vendor pitches, data check.</p></div><div class="wk"><b>Week 2</b><p><strong>Decide</strong>Score and map every idea; ROI cases for the top three.</p></div><div class="wk"><b>Week 3</b><p><strong>Commit</strong>Roadmap, owners, measures, risk tiers, board readout.</p></div><div class="wk"><b>You keep</b><p><strong>Everything</strong>Map, ROI cases, roadmap and governance starter kit.</p></div></div>
 </div>
 </div></section>
 
 <section class="band tint" id="practices"><div class="wrap">
-<div class="sechead"><h2>After the sprint: three practices</h2><p>Each one picks up where the sprint leaves off. Use one, two or all three.</p></div>
-<div class="cols3">
-<article class="prac" id="strategy"><h3>AI Strategy</h3><ul><li>Portfolio reviews as new ideas and vendors arrive</li><li>Data and platform readiness</li><li>Investment cases for the executive committee</li></ul><div class="meta"><span>Quarterly or project</span><b>4–6 weeks</b></div></article>
-<article class="prac" id="enablement"><h3>AI Enablement</h3><ul><li>First use case from pilot to production, measured against one KPI</li><li>AI operating model: roles, intake, funding, delivery</li><li>Leadership AI literacy built on your own data</li><li>Build by your team or a vetted best-shore team, led by the same senior lead</li></ul><div class="meta"><span>Proof of value</span><b>8–12 weeks</b></div></article>
-<article class="prac" id="ai-governance"><h3>AI Governance</h3><ul><li>Policy and acceptable-use standards people follow</li><li>Inventory of AI systems and agents, tiered by risk</li><li>Approval points, monitoring and board reporting</li></ul><div class="meta"><span>Governance foundation</span><b>4–6 weeks</b></div></article>
-</div>
-<div class="frac" id="fractional" style="background:var(--bg)"><div><h3>Fractional Chief AI Officer</h3><p>Senior AI leadership without a full-time hire: a set number of days each month to own the roadmap, steer delivery, chair AI governance and brief the board.</p></div><a class="btn ghost" href="#contact">Discuss a retainer</a></div>
+<div class="sechead"><h2>Practices</h2><p>They pick up where the sprint ends.</p></div>
+<div class="cols3"><article class="prac" id="strategy"><h3>AI Strategy</h3><ul><li>Portfolio reviews</li><li>Data and platform readiness</li><li>Investment cases</li></ul><div class="meta"><span>Project or quarterly</span><b>4–6 weeks</b></div></article><article class="prac" id="enablement"><h3>AI Enablement</h3><ul><li>One use case into production</li><li>A repeatable operating model</li><li>Team AI literacy</li><li>Built by your team or a vetted best-shore team</li></ul><div class="meta"><span>Proof of value</span><b>8–12 weeks</b></div></article><article class="prac" id="ai-governance"><h3>AI Governance</h3><ul><li>A policy people follow</li><li>AI inventory and risk tiers</li><li>Approval points and board reporting</li></ul><div class="meta"><span>Foundation</span><b>4–6 weeks</b></div></article></div>
+<div class="frac" id="fractional" style="background:var(--bg)"><div><h3>Fractional Chief AI Officer</h3><p>Senior AI leadership a few days a month: roadmap, delivery, governance and the board.</p></div><a class="btn ghost" href="#contact">Discuss a retainer</a></div>
 </div></section>
 
 <section class="band" id="governance"><div class="wrap gov">
 <div>
-<h2>Governance sized to the risk, not to the paperwork</h2>
-<p class="b">Most AI governance either blocks everything or controls nothing. FiveV tiers each AI system by what it can affect, then applies just enough control. Low-risk tools move fast, and high-risk agents get human approval built in.</p>
-<p class="std">Aligned with the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act.</p>
+<h2>Governance sized to the risk</h2>
+<p class="b">Light controls for low-risk tools. Human approval for agents that act.</p>
+<p class="std">Aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.</p>
 </div>
 <div class="ladder">
 <div class="rung"><span class="lvl l1">Tier 1</span><p>Assistants and internal analytics<small>Acceptable-use policy, usage logging, light review</small></p></div>
@@ -343,7 +365,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 <section class="band tint" id="faq"><div class="wrap">
 <div class="sechead"><h2>Questions leaders ask first</h2><p>Straight answers before you book anything.</p></div>
 <div class="faq">
-<details open><summary>Why a senior-led practice instead of a large firm?</summary><p>You work directly with the principal from the first call to the final readout. No handoffs to junior staff and no platform to sell. When delivery needs more hands, FiveV brings in vetted specialists under the same leadership.</p></details>
+<details><summary>Why a senior-led practice instead of a large firm?</summary><p>You work directly with the principal from the first call to the final readout. No handoffs to junior staff and no platform to sell. When delivery needs more hands, FiveV brings in vetted specialists under the same leadership.</p></details>
 <details><summary>Do you recommend specific vendors?</summary><p>No commissions and no partnerships to protect. Choices are made against your requirements, and often the right answer is a platform you already own.</p></details>
 <details><summary>How is pricing set?</summary><p>The AI Priorities Sprint and governance foundations are fixed-fee, agreed before work starts. The fractional Chief AI Officer retainer is a fixed monthly fee for a set number of days.</p></details>
 <details><summary>Do you build the AI systems yourself?</summary><p>FiveV designs each system and leads delivery through to production. The build is done by your own team or a vetted best-shore delivery team (onshore, nearshore or offshore), chosen to fit your budget, timeline and data rules. Either way, the same senior lead stays accountable for the result.</p></details>
@@ -353,7 +375,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 <section class="band" id="contact"><div class="wrap contact">
 <div>
 <h2>Start with a 30-minute AI briefing</h2>
-<p class="b">Bring your AI ideas, stalled pilots or board questions, and your scorecard result if you have one. You'll leave knowing where to focus first, whether or not you engage FiveV.</p>
+<p class="b">Bring your AI ideas, stalled pilots or board questions. Leave knowing where to focus first.</p>
 <ul class="expect"><li><b>Day 1</b>Reply within one business day</li><li><b>30 min</b>Briefing with the principal, no sales team</li><li><b>Week 1</b>A written proposal with fixed scope and fee, if it's a fit</li></ul>
 </div>
 <form id="f" novalidate style="position:relative">
