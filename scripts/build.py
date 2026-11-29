@@ -57,7 +57,7 @@ def part(name):
 
 # ---------------------------------------------------------------- services data
 SERVICES = [
-    dict(slug="ai-portfolio-workshop", stage="Start", name="AI Portfolio Workshop", short="Half day",
+    dict(slug="ai-portfolio-workshop", desc="AI Portfolio Workshop: a half-day session where your leadership team tests every AI idea and leaves with the three projects worth funding.", stage="Start", name="AI Portfolio Workshop", short="Half day",
          title="AI Portfolio Workshop: thirty AI ideas in, three funded projects out",
          lede="Half a day with your leadership team. Every AI idea, pilot and vendor pitch faces four tests, and you leave with the three worth funding and a clear reason for every no.",
          one="Your leadership team narrows every AI idea to the three worth funding.",
@@ -65,7 +65,7 @@ SERVICES = [
          get=["A ranked shortlist of the three AI projects to fund", "A one-page charter per project: problem, fix, owner, 90-day measure, risk tier and stop rule", "A parked list, with the reason each idea waits", "A clear next step for each funded project"],
          facts=[("Format", "Half day, on site or remote"), ("Who attends", "CEO and executive team, 6 to 12 people"), ("Preparation", "One list of current AI ideas, pilots and proposals"), ("Fee", "Fixed")],
          how=("Four tests, thirty ideas in, three out", "funnel")),
-    dict(slug="ai-priorities-sprint", stage="Start", name="AI Priorities Sprint", short="3 weeks",
+    dict(slug="ai-priorities-sprint", desc="AI Priorities Sprint: a fixed-fee, three-week engagement that delivers an AI opportunity map, ROI cases and a 12-month roadmap.", stage="Start", name="AI Priorities Sprint", short="3 weeks",
          title="AI Priorities Sprint: a funded AI roadmap in three weeks",
          lede="A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI projects to fund, which to stop, and what controls each one needs.",
          one="Opportunity map, ROI cases, a 12-month roadmap and a risk tier for each funded project.",
@@ -73,7 +73,7 @@ SERVICES = [
          get=["An opportunity map of every AI idea, scored on value, data readiness and risk", "ROI cases for the top three", "A 12-month roadmap with owners and success measures", "A governance tier for each funded project", "A board-ready readout"],
          facts=[("Duration", "3 weeks"), ("Fee", "Fixed, agreed before work starts"), ("Led by", "The principal, throughout"), ("You keep", "Map, ROI cases, roadmap and governance starter kit")],
          how=("Week by week", "weeks")),
-    dict(slug="ai-for-the-board", stage="Start", name="AI for the Board", short="90 min",
+    dict(slug="ai-for-the-board", desc="AI for the Board: a 90-minute briefing on AI value, risk and oversight for directors, built around your company's own AI portfolio.", stage="Start", name="AI for the Board", short="90 min",
          title="AI for the Board: AI value, risk and oversight for directors",
          lede="A 90-minute briefing that gives directors a plain-language view of AI value and risk, built around your company's own AI portfolio, and the questions to put to management.",
          one="Directors' briefing on AI value, risk and the questions to put to management.",
@@ -81,7 +81,7 @@ SERVICES = [
          get=["A plain-language view of where AI creates value and risk in your business", "The questions directors should ask management, and what good answers sound like", "A view of your current AI use and its risk tiers", "A one-page follow-up for the board pack"],
          facts=[("Duration", "90 minutes, plus a preparation call"), ("Audience", "Board or committee"), ("Preparation", "Short interview with the CEO or CIO"), ("Fee", "Fixed")],
          how=None),
-    dict(slug="ai-strategy", stage="Build", name="AI Strategy", short="4–6 weeks",
+    dict(slug="ai-strategy", desc="AI strategy consulting: portfolio reviews, data readiness and independent vendor choices that keep your AI agenda focused and defensible.", stage="Build", name="AI Strategy", short="4–6 weeks",
          title="AI Strategy consulting: an AI agenda you can defend",
          lede="Keep your AI portfolio focused as new ideas, vendors and models arrive: regular reviews, data and platform readiness, and investment cases the executive committee can approve.",
          one="Portfolio reviews, data readiness and investment cases as ideas and vendors arrive.",
@@ -91,13 +91,14 @@ SERVICES = [
          how=None),
     dict(slug="ai-enablement", stage="Build", name="AI Enablement", short="8–12 weeks",
          title="AI Enablement: take AI from pilot to production",
-         lede="Take one AI use case from pilot to production against one business KPI, and build the operating model and skills to repeat it without outside help.",
-         one="One use case from pilot to production, plus the operating model to repeat it.",
+         desc="AI Enablement: put AI reasoning into the workflows where your people spend time on judgment, and take one use case from pilot to production.",
+         lede="Today's AI can reason: read context, weigh options and decide the next step. FiveV puts that reasoning into the workflows where your people spend time on judgment, takes one use case from pilot to production against one KPI, and builds the operating model to repeat it.",
+         one="AI reasoning built into one workflow, in production, plus the operating model to repeat it.",
          who=["Companies with AI pilots that never reached production", "Teams that need agents or assistants integrated with ERP, CRM and data platforms", "Engineering organisations adopting AI-assisted software delivery"],
-         get=["One AI use case in production, measured against one KPI", "AI operating model: roles, intake, funding and delivery", "Leadership and team AI literacy built on your own data", "Build by your team or a vetted best-shore team, led by the same senior lead", "Work Before AI teardown: one day per process to remove waste before adding AI"],
+         get=["One AI use case in production, measured against one KPI", "Agentic workflows where AI reasons through routine judgment and people approve the exceptions", "AI operating model: roles, intake, funding and delivery", "Leadership and team AI literacy built on your own data", "Build by your team or a vetted best-shore team, led by the same senior lead", "Work Before AI teardown: one day per process to remove waste before adding AI"],
          facts=[("Duration", "8 to 12 weeks"), ("Measure", "One business KPI agreed up front"), ("Build team", "Yours, or a vetted best-shore team"), ("Teardown", "1 day per process")],
          how=None),
-    dict(slug="ai-governance", stage="Build", name="AI Governance", short="4–6 weeks",
+    dict(slug="ai-governance", desc="AI governance consulting: AI policy, inventory, risk tiers and board reporting, aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.", stage="Build", name="AI Governance", short="4–6 weeks",
          title="AI Governance consulting: controls sized to the risk",
          lede="Most AI governance either blocks everything or controls nothing. FiveV tiers each AI system by what it can affect, then applies just enough control, so low-risk tools move fast and high-risk agents get human approval built in.",
          one="AI policy, inventory and risk tiers, approval points and board reporting.",
@@ -105,7 +106,7 @@ SERVICES = [
          get=["AI policy and acceptable-use standards people actually follow", "An inventory of AI systems and agents in use, including vendor AI", "Risk tiers with approval points, monitoring and incident response", "Board and audit-committee reporting", "Alignment with the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act"],
          facts=[("Duration", "4 to 6 weeks"), ("Output", "Policy, inventory, tiers, reporting"), ("Frameworks", "NIST AI RMF, ISO/IEC 42001, EU AI Act"), ("Fee", "Fixed")],
          how=("Three risk tiers", "ladder")),
-    dict(slug="fractional-chief-ai-officer", stage="Lead", name="Fractional Chief AI Officer", short="Monthly",
+    dict(slug="fractional-chief-ai-officer", desc="Fractional Chief AI Officer: senior AI leadership a set number of days a month to own the roadmap, steer delivery and brief the board.", stage="Lead", name="Fractional Chief AI Officer", short="Monthly",
          title="Fractional Chief AI Officer: senior AI leadership without a full-time hire",
          lede="Senior AI leadership for a set number of days each month: own the AI roadmap, steer delivery, chair AI governance and brief the board.",
          one="Senior AI leadership a few days a month: roadmap, delivery, governance and the board.",
@@ -267,6 +268,16 @@ def services_index():
          body, schema=[ld, items], priority="0.9")
 
 
+def meta_desc(text, limit=158):
+    """Whole sentences up to the limit, so search snippets never end mid-thought."""
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        if len(out) + len(sent) + 1 > limit:
+            break
+        out = (out + " " + sent).strip()
+    return out or text[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
 def service_page(s):
     cr, ld = crumbs([("Services", "/services"), (s["name"], f"/services/{s['slug']}")])
     who = "".join(f"<li>{esc(x)}</li>" for x in s["who"])
@@ -295,7 +306,7 @@ def service_page(s):
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"],
               "description": s["lede"], "provider": {"@id": f"{SITE}/#org"}, "url": f"{SITE}/services/{s['slug']}",
               "areaServed": ORG["areaServed"], "audience": {"@type": "BusinessAudience", "name": "; ".join(s["who"])}}
-    page(f"/services/{s['slug']}", f"{s['name']} | FiveV", s["lede"][:155].rsplit(" ", 1)[0] + ".", body, schema=[ld, svc_ld], priority="0.8")
+    page(f"/services/{s['slug']}", f"{s['name']} | FiveV", s.get("desc") or meta_desc(s["lede"]), body, schema=[ld, svc_ld], priority="0.8")
 
 
 def track_record():
@@ -425,9 +436,9 @@ def seo_files():
 
 > FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance consulting. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
 
-Point of view: most companies should fund three AI projects, not thirty. FiveV tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
+Point of view: most companies should fund three AI projects, not thirty. What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. FiveV tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
-Track record (clients unnamed): architected the data platform behind the industry's first addressable advertising system, which enabled a $100M+ revenue opportunity; agentic solutions orchestrating people and AI agents across enterprise workflows, raising operational productivity 40%; an AI-native software delivery framework in which specialised agents take work from product intent to tested release; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
+Track record (clients unnamed): architected the data platform behind the industry's first addressable advertising system, which enabled a $100M+ revenue opportunity; agentic solutions that build AI reasoning into enterprise workflows, with people and AI agents working as one team, raising operational productivity 40%; an AI-native software delivery framework in which specialised agents take work from product intent to tested release; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
 
 Build work is done by the client's team or a vetted best-shore delivery team (onshore, nearshore or offshore), with one senior lead accountable. FiveV takes no vendor commissions. Contact: support@fivev.io or {SITE}/contact.
 
