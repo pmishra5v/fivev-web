@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FiveV | AI Strategy, Enablement & Governance</title>
+<title>FiveV | Pick it. Prove it. Govern it. AI strategy, enablement and governance</title>
 <meta name="description" content="Most companies should fund three AI projects, not thirty. Senior-led AI strategy, enablement and governance that gets the right few into production, under control.">
 <link rel="canonical" href="https://fivev.io/">
 <link rel="icon" href="/brand/logo.png" type="image/png"><link rel="apple-touch-icon" href="/brand/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fivev.io/">
-<meta property="og:title" content="FiveV | Fund three AI projects, not thirty">
+<meta property="og:title" content="FiveV | Pick it. Prove it. Govern it.">
 <meta property="og:description" content="Senior-led AI strategy, enablement and governance. Pick the few AI bets that pay, get them into production, and govern them before the board asks.">
 <meta property="og:image" content="https://fivev.io/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -53,6 +53,10 @@ nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,t
 .hero{padding-top:clamp(36px,5vw,64px);padding-bottom:0}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:64ch;margin-top:18px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.kicker{font-size:clamp(15px,1.4vw,17px);font-weight:600;color:var(--red);margin-bottom:14px}
+.proofbar{list-style:none;margin:28px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;max-width:980px}
+.proofbar li{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.proofbar b{font-family:"Source Serif 4",Georgia,serif;font-size:24px;line-height:1.1;color:var(--ink);font-weight:600;white-space:nowrap}
 .exhibit{margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);column-gap:clamp(24px,3vw,48px)}
 .exhead{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--mute)}
 .exhead b{color:var(--ink);font-weight:600}
@@ -99,7 +103,8 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 .filter{border-top:2px solid var(--ink)}
 .ftest{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 32px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
 .fc{width:var(--w);min-width:132px;background:var(--panel);border-left:4px solid var(--slate);padding:8px 12px;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
-.fc.on{background:var(--red);border-color:var(--red);color:#fff}
+.tint .fc{background:var(--bg)}
+.tint .fc.on,.fc.on{background:var(--red);border-color:var(--red);color:#fff}
 .fc b{font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1}
 .fc span{font-size:14px}
 .fc.on span{color:#fff}
@@ -195,13 +200,14 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 .foot{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:24px}
 .foot p,.foot a{color:var(--mute);font-size:14px;text-decoration:none}
 .foot a:hover{color:var(--ink)}
+.foot .tagline{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:var(--ink);font-weight:600}
 .foot h4{margin:0 0 10px;font-size:14px}
 .foot .col{display:flex;flex-direction:column;gap:6px}
 .copy{max-width:1240px;margin:22px auto 0;font-size:13px;color:var(--mute)}
 @keyframes pulse{0%{r:9;opacity:.5}100%{r:22;opacity:0}}
 .pulse{animation:pulse 2.4s ease-out infinite}
 @media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}.cases>.case:nth-child(even){padding-left:0;border-left:0}.sgrp{grid-template-columns:minmax(0,1fr);gap:0}.srow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.srow .sd{grid-column:1/-1;grid-row:2}.srow .sa{display:none}.exhibit,.score,.offer,.sechead,.gov,.contact{grid-template-columns:minmax(0,1fr)}.verdict{border-left:0;border-top:1px solid var(--rule);padding-left:0}.cols3{grid-template-columns:minmax(0,1fr)}.cols3>*,.cols3>*+*{border-left:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.res{position:static}.wkopts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.links{display:none}nav .btn{margin-left:auto;padding:0 14px}.fig{aspect-ratio:auto;height:320px}.qrow{grid-template-columns:minmax(0,1fr)}.frac{grid-template-columns:minmax(0,1fr)}.seat{grid-template-columns:minmax(0,1fr)}.seat div+div{border-left:0;padding-left:0}.row2{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.rung,.wk{grid-template-columns:minmax(0,1fr);gap:6px}.lvl{justify-self:start}.ftest{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.proofbar{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}nav .btn{margin-left:auto;padding:0 14px}.fig{aspect-ratio:auto;height:320px}.qrow{grid-template-columns:minmax(0,1fr)}.frac{grid-template-columns:minmax(0,1fr)}.seat{grid-template-columns:minmax(0,1fr)}.seat div+div{border-left:0;padding-left:0}.row2{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.rung,.wk{grid-template-columns:minmax(0,1fr);gap:6px}.lvl{justify-self:start}.ftest{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.trk i{transition:none}}
 </style>
 </head>
@@ -217,9 +223,11 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
+<p class="kicker">AI Strategy · AI Enablement · AI Governance</p>
 <h1>Most companies should fund three AI projects, not thirty.</h1>
 <p class="lead">FiveV helps leadership teams pick the few AI bets that pay, get them into production, and govern them before the board asks. Every engagement is led by an operator who has held the Chief Data &amp; AI Officer seat.</p>
 <div class="cta"><a class="btn" href="#scorecard">Take the 5-minute AI scorecard</a><a class="btn ghost" href="#contact">Book a 30-minute briefing</a></div>
+<ul class="proofbar"><li><b>20+ years</b>in enterprise data and AI</li><li><b>$100M+</b>ad revenue opportunity enabled</li><li><b>40%</b>productivity from AI automation</li><li><b>CDAO</b>Chief Data &amp; AI Officer seat held</li></ul>
 <div class="exhibit" aria-label="Example AI opportunity map">
 <div class="exhead"><span><b>Exhibit 1.</b> Twelve AI ideas, placed by value and readiness</span><span>Illustrative client portfolio</span></div>
 <div class="fig"><svg id="map" role="img" aria-label="Scatter of twelve AI use cases by business value and readiness; three in the top right are marked fund now"></svg></div>
@@ -233,7 +241,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div>
 </div></header>
 
-<section class="band"><div class="wrap">
+<section class="band tint" id="problems"><div class="wrap">
 <div class="sechead"><h2>If this sounds familiar, you're the reason FiveV exists</h2><p>These are the three situations that bring leadership teams to FiveV. Most have at least two.</p></div>
 <div class="cols3">
 <div class="sym"><p class="q">“We've run a dozen AI pilots. None of them are in production.”</p><p><b>Pilot sprawl.</b> Budget spread thin, no owners, no measures. The fix is fewer, better-chosen bets with a path to production from day one.</p></div>
@@ -247,7 +255,22 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 <div class="slist"><div class="sgrp"><div class="sgh"><b>Start</b><span>Decide what to fund</span></div><div class="srows"><a class="srow" href="#workshop"><strong>AI Bets Workshop</strong><span class="sd">Your leadership team narrows every AI idea to the three worth funding, each with a one-page charter.</span><span class="sf">Half day</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#sprint"><strong>AI Priorities Sprint</strong><span class="sd">Opportunity map, ROI cases, 12-month roadmap and a risk tier for each funded bet.</span><span class="sf">3 weeks, fixed fee</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#board"><strong>AI for the Board</strong><span class="sd">Directors' briefing on AI value, risk and the questions to put to management.</span><span class="sf">90 minutes</span><span class="sa" aria-hidden="true">→</span></a></div></div><div class="sgrp"><div class="sgh"><b>Build</b><span>Get it into production</span></div><div class="srows"><a class="srow" href="#strategy"><strong>AI Strategy</strong><span class="sd">Portfolio reviews, data readiness and investment cases as new ideas and vendors arrive.</span><span class="sf">4–6 weeks or quarterly</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#enablement"><strong>AI Enablement</strong><span class="sd">One use case taken from pilot to production, plus the operating model to repeat it.</span><span class="sf">8–12 weeks</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#teardown"><strong>Work Before AI teardown</strong><span class="sd">Map one process as it really runs, cut what shouldn't exist, then place AI and its checks.</span><span class="sf">1 day per process</span><span class="sa" aria-hidden="true">→</span></a><a class="srow" href="#ai-governance"><strong>AI Governance</strong><span class="sd">AI policy, inventory and risk tiers, approval points and board reporting.</span><span class="sf">4–6 weeks</span><span class="sa" aria-hidden="true">→</span></a></div></div><div class="sgrp"><div class="sgh"><b>Lead</b><span>Keep it on course</span></div><div class="srows"><a class="srow" href="#fractional"><strong>Fractional Chief AI Officer</strong><span class="sd">Senior AI leadership for a set number of days a month: roadmap, delivery and governance.</span><span class="sf">Monthly retainer</span><span class="sa" aria-hidden="true">→</span></a></div></div></div>
 </div></section>
 
-<section class="band tint" id="scorecard"><div class="wrap">
+<section class="band tint" id="results"><div class="wrap">
+<div class="sechead"><h2>The experience behind the advice</h2><p>Results from more than 20 years of data, analytics and AI programmes the principal has led. Clients are not named; details are shared under NDA on request.</p></div>
+<div class="cases">
+<article class="case"><span class="tag">Addressable advertising</span><div class="n">$100M<em>+</em></div><dl><dt>Situation</dt><dd>The industry's first addressable advertising system: different ads to different households, driven by broadcast and campaign data at very high volume.</dd><dt>What was done</dt><dd>Designed the core data platform architecture and the large-scale pipelines behind targeting, campaign measurement and advertising analytics.</dd><dt>Result</dt><dd>The platform enabled a $100M+ advertising revenue opportunity.</dd></dl></article>
+<article class="case"><span class="tag">AI automation</span><div class="n">40<em>%</em></div><dl><dt>Situation</dt><dd>Skilled teams losing time to manual, repetitive work across engineering and business workflows.</dd><dt>What was done</dt><dd>Deployed AI assistants, LLM-powered agents and intelligent automation, integrated with ERP, CRM and data platforms, with KPIs agreed before launch.</dd><dt>Result</dt><dd>Operational productivity up 40%, with less manual effort.</dd></dl></article>
+<article class="case"><span class="tag">AI-native software delivery</span><div class="n">Intent<em>→</em>release</div><dl><dt>Situation</dt><dd>AI coding tools in use one developer at a time, with no consistent way to carry quality from idea to release.</dd><dt>What was done</dt><dd>Designed an AI-native delivery framework in which specialised agents handle product definition, architecture, development, testing, review and release.</dd><dt>Result</dt><dd>Reusable agentic patterns that shorten the path from experiment to production.</dd></dl></article>
+<article class="case"><span class="tag">Mergers and acquisitions</span><div class="n">Multi<em>-</em>million</div><dl><dt>Situation</dt><dd>Acquired businesses on separate systems, with no shared view of customers or performance.</dd><dt>What was done</dt><dd>Data integration and a unified analytics layer across the combined company.</dd><dt>Result</dt><dd>Multi-million-dollar value from integration and the decisions it made possible.</dd></dl></article>
+</div>
+<div class="seat">
+<div><span>Seat held</span><b>Chief Data &amp; AI Officer</b>, leading a global team of 30+ engineers, data scientists and analysts</div>
+<div><span>Industries</span>Banking and lending, retail and distribution, media and advertising, telecom</div>
+<div><span>Credentials</span>UC Berkeley AI Leadership Accelerator (executive education, 2026) · Google Cloud Professional Data Engineer · Palantir Foundry</div>
+</div>
+</div></section>
+
+<section class="band" id="scorecard"><div class="wrap">
 <div class="sechead"><h2>AI readiness scorecard</h2><p>Ten questions, five minutes. See where you stand on strategy, enablement and governance, and which gap to close first. Example answers are filled in; change any of them.</p></div>
 <div class="score">
 <div class="qs" id="qs"></div>
@@ -262,7 +285,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div>
 </div></section>
 
-<section class="band" id="workshop"><div class="wrap">
+<section class="band tint" id="workshop"><div class="wrap">
 <div class="sechead"><h2>The AI Bets Workshop: thirty ideas in, three out</h2><p>Half a day with your leadership team. Bring every AI idea, pilot and vendor pitch on the table. Each one has to pass four tests, and most don't. You leave with the three worth funding and a reason for every no.</p></div>
 <div class="filter">
 <div class="ftest"><div class="fc" style="--w:100%"><b>30</b><span>ideas on the table</span></div><p><strong>Before the session</strong>Every idea, pilot and vendor proposal, collected in one list</p></div>
@@ -279,7 +302,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div>
 </div></section>
 
-<section class="band tint" id="sprint"><div class="wrap offer">
+<section class="band" id="sprint"><div class="wrap offer">
 <div>
 <h2>Start here: the AI Priorities Sprint</h2>
 <p class="b">A fixed-fee, three-week engagement that ends with the decision most companies never make: which AI bets to fund, which to stop, and what controls they need.</p>
@@ -294,7 +317,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 </div>
 </div></section>
 
-<section class="band" id="practices"><div class="wrap">
+<section class="band tint" id="practices"><div class="wrap">
 <div class="sechead"><h2>After the sprint: three practices</h2><p>Each one picks up where the sprint leaves off. Use one, two or all three.</p></div>
 <div class="cols3">
 <article class="prac" id="strategy"><h3>AI Strategy</h3><ul><li>Portfolio reviews as new ideas and vendors arrive</li><li>Data and platform readiness</li><li>Investment cases for the executive committee</li></ul><div class="meta"><span>Quarterly or project</span><b>4–6 weeks</b></div></article>
@@ -302,21 +325,6 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 <article class="prac" id="ai-governance"><h3>AI Governance</h3><ul><li>Policy and acceptable-use standards people follow</li><li>Inventory of AI systems and agents, tiered by risk</li><li>Approval points, monitoring and board reporting</li></ul><div class="meta"><span>Governance foundation</span><b>4–6 weeks</b></div></article>
 </div>
 <div class="frac" id="fractional" style="background:var(--bg)"><div><h3>Fractional Chief AI Officer</h3><p>Senior AI leadership without a full-time hire: a set number of days each month to own the roadmap, steer delivery, chair AI governance and brief the board.</p></div><a class="btn ghost" href="#contact">Discuss a retainer</a></div>
-</div></section>
-
-<section class="band tint" id="results"><div class="wrap">
-<div class="sechead"><h2>The experience behind the advice</h2><p>Results from more than 20 years of data, analytics and AI programmes the principal has led. Clients are not named; details are shared under NDA on request.</p></div>
-<div class="cases">
-<article class="case"><span class="tag">Addressable advertising</span><div class="n">$100M<em>+</em></div><dl><dt>Situation</dt><dd>The industry's first addressable advertising system: different ads to different households, driven by broadcast and campaign data at very high volume.</dd><dt>What was done</dt><dd>Designed the core data platform architecture and the large-scale pipelines behind targeting, campaign measurement and advertising analytics.</dd><dt>Result</dt><dd>The platform enabled a $100M+ advertising revenue opportunity.</dd></dl></article>
-<article class="case"><span class="tag">AI automation</span><div class="n">40<em>%</em></div><dl><dt>Situation</dt><dd>Skilled teams losing time to manual, repetitive work across engineering and business workflows.</dd><dt>What was done</dt><dd>Deployed AI assistants, LLM-powered agents and intelligent automation, integrated with ERP, CRM and data platforms, with KPIs agreed before launch.</dd><dt>Result</dt><dd>Operational productivity up 40%, with less manual effort.</dd></dl></article>
-<article class="case"><span class="tag">AI-native software delivery</span><div class="n">Intent<em>→</em>release</div><dl><dt>Situation</dt><dd>AI coding tools in use one developer at a time, with no consistent way to carry quality from idea to release.</dd><dt>What was done</dt><dd>Designed an AI-native delivery framework in which specialised agents handle product definition, architecture, development, testing, review and release.</dd><dt>Result</dt><dd>Reusable agentic patterns that shorten the path from experiment to production.</dd></dl></article>
-<article class="case"><span class="tag">Mergers and acquisitions</span><div class="n">Multi<em>-</em>million</div><dl><dt>Situation</dt><dd>Acquired businesses on separate systems, with no shared view of customers or performance.</dd><dt>What was done</dt><dd>Data integration and a unified analytics layer across the combined company.</dd><dt>Result</dt><dd>Multi-million-dollar value from integration and the decisions it made possible.</dd></dl></article>
-</div>
-<div class="seat">
-<div><span>Seat held</span><b>Chief Data &amp; AI Officer</b>, leading a global team of 30+ engineers, data scientists and analysts</div>
-<div><span>Industries</span>Banking and lending, retail and distribution, media and advertising, telecom</div>
-<div><span>Credentials</span>UC Berkeley AI Leadership Accelerator (executive education, 2026) · Google Cloud Professional Data Engineer · Palantir Foundry</div>
-</div>
 </div></section>
 
 <section class="band" id="governance"><div class="wrap gov">
@@ -360,7 +368,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 
 <footer>
 <div class="foot">
-<div class="col"><a class="brand" href="#top" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a><p>Senior-led AI strategy, enablement and governance. Fund the few AI bets that pay, get them into production, and keep them under control.</p></div>
+<div class="col"><a class="brand" href="#top" style="color:var(--ink)"><img class="logo" src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tab'}))">FiveV</a><p class="tagline">Pick it. Prove it. Govern it.</p><p>Senior-led AI strategy, enablement and governance. Fund the few AI bets that pay, get them into production, and keep them under control.</p></div>
 <div class="col"><h4>Work with FiveV</h4><a href="#scorecard">AI readiness scorecard</a><a href="#workshop">AI Bets Workshop</a><a href="#sprint">AI Priorities Sprint</a><a href="#practices">Practices</a><a href="#practices">Fractional Chief AI Officer</a></div>
 <div class="col"><h4>Company</h4><a href="/insights">Insights</a><a href="/civicreport/sms">CivicReport SMS</a><a href="#contact">Contact</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
 </div>
