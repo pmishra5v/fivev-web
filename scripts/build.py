@@ -202,7 +202,7 @@ def page(path, title, desc, body, *, schema=(), scripts=(), bubble=True, noindex
 <meta name="description" content="{esc(desc)}">
 {robots}
 <link rel="canonical" href="{SITE}{path}">
-<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/brand/icon-96.png" sizes="96x96" type="image/png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f172a"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FiveV">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{esc(title)}">
