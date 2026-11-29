@@ -156,6 +156,9 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 .case dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
 .case dt{font-weight:600}
 .case dd{margin:0;color:var(--mute)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.cases>.case{padding:24px 28px 26px 0;border-bottom:1px solid var(--rule)}
+.cases>.case:nth-child(even){padding-left:28px;border-left:1px solid var(--rule)}
 .seat{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);font-size:15px}
 .seat div{padding:14px 20px 0 0}
 .seat div+div{border-left:1px solid var(--rule);padding-left:20px}
@@ -197,7 +200,7 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 .copy{max-width:1240px;margin:22px auto 0;font-size:13px;color:var(--mute)}
 @keyframes pulse{0%{r:9;opacity:.5}100%{r:22;opacity:0}}
 .pulse{animation:pulse 2.4s ease-out infinite}
-@media(max-width:900px){.sgrp{grid-template-columns:minmax(0,1fr);gap:0}.srow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.srow .sd{grid-column:1/-1;grid-row:2}.srow .sa{display:none}.exhibit,.score,.offer,.sechead,.gov,.contact{grid-template-columns:minmax(0,1fr)}.verdict{border-left:0;border-top:1px solid var(--rule);padding-left:0}.cols3{grid-template-columns:minmax(0,1fr)}.cols3>*,.cols3>*+*{border-left:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.res{position:static}.wkopts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}.cases>.case:nth-child(even){padding-left:0;border-left:0}.sgrp{grid-template-columns:minmax(0,1fr);gap:0}.srow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.srow .sd{grid-column:1/-1;grid-row:2}.srow .sa{display:none}.exhibit,.score,.offer,.sechead,.gov,.contact{grid-template-columns:minmax(0,1fr)}.verdict{border-left:0;border-top:1px solid var(--rule);padding-left:0}.cols3{grid-template-columns:minmax(0,1fr)}.cols3>*,.cols3>*+*{border-left:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.res{position:static}.wkopts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.links{display:none}nav .btn{margin-left:auto;padding:0 14px}.fig{aspect-ratio:auto;height:320px}.qrow{grid-template-columns:minmax(0,1fr)}.frac{grid-template-columns:minmax(0,1fr)}.seat{grid-template-columns:minmax(0,1fr)}.seat div+div{border-left:0;padding-left:0}.row2{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.rung,.wk{grid-template-columns:minmax(0,1fr);gap:6px}.lvl{justify-self:start}.ftest{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.trk i{transition:none}}
 </style>
@@ -303,15 +306,16 @@ footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 36px}
 
 <section class="band tint" id="results"><div class="wrap">
 <div class="sechead"><h2>The experience behind the advice</h2><p>Results from more than 20 years of data, analytics and AI programmes the principal has led. Clients are not named; details are shared under NDA on request.</p></div>
-<div class="cols3">
-<article class="case"><span class="tag">Addressable advertising</span><div class="n">$100M<em>+</em></div><dl><dt>Situation</dt><dd>A first-of-its-kind addressable advertising platform: different ads to different households, at national scale, with nothing to copy.</dd><dt>What was done</dt><dd>Designed the highly scalable data and delivery architecture that matched ads to audiences and served them reliably at that scale.</dd><dt>Result</dt><dd>Platform revenue grew past $100M.</dd></dl></article>
+<div class="cases">
+<article class="case"><span class="tag">Addressable advertising</span><div class="n">$100M<em>+</em></div><dl><dt>Situation</dt><dd>The industry's first addressable advertising system: different ads to different households, driven by broadcast and campaign data at very high volume.</dd><dt>What was done</dt><dd>Designed the core data platform architecture and the large-scale pipelines behind targeting, campaign measurement and advertising analytics.</dd><dt>Result</dt><dd>The platform enabled a $100M+ advertising revenue opportunity.</dd></dl></article>
+<article class="case"><span class="tag">AI automation</span><div class="n">40<em>%</em></div><dl><dt>Situation</dt><dd>Skilled teams losing time to manual, repetitive work across engineering and business workflows.</dd><dt>What was done</dt><dd>Deployed AI assistants, LLM-powered agents and intelligent automation, integrated with ERP, CRM and data platforms, with KPIs agreed before launch.</dd><dt>Result</dt><dd>Operational productivity up 40%, with less manual effort.</dd></dl></article>
+<article class="case"><span class="tag">AI-native software delivery</span><div class="n">Intent<em>→</em>release</div><dl><dt>Situation</dt><dd>AI coding tools in use one developer at a time, with no consistent way to carry quality from idea to release.</dd><dt>What was done</dt><dd>Designed an AI-native delivery framework in which specialised agents handle product definition, architecture, development, testing, review and release.</dd><dt>Result</dt><dd>Reusable agentic patterns that shorten the path from experiment to production.</dd></dl></article>
 <article class="case"><span class="tag">Mergers and acquisitions</span><div class="n">Multi<em>-</em>million</div><dl><dt>Situation</dt><dd>Acquired businesses on separate systems, with no shared view of customers or performance.</dd><dt>What was done</dt><dd>Data integration and a unified analytics layer across the combined company.</dd><dt>Result</dt><dd>Multi-million-dollar value from integration and the decisions it made possible.</dd></dl></article>
-<article class="case"><span class="tag">Scaling AI</span><div class="n">Pilot<em>→</em>scale</div><dl><dt>Situation</dt><dd>Promising experiments that never became part of how the business ran.</dd><dt>What was done</dt><dd>Built and led global teams of data engineers, scientists and AI platform engineers; moved ML, GenAI and early agentic systems into production.</dd><dt>Result</dt><dd>Faster enterprise adoption of AI and measurable operating cost savings.</dd></dl></article>
 </div>
 <div class="seat">
-<div><span>Seat held</span><b>Chief Data &amp; AI Officer</b></div>
-<div><span>Experience</span>20+ years in enterprise data, analytics and AI</div>
-<div><span>Industries</span>Commerce, distribution, manufacturing, retail, media and telecom</div>
+<div><span>Seat held</span><b>Chief Data &amp; AI Officer</b>, leading a global team of 30+ engineers, data scientists and analysts</div>
+<div><span>Industries</span>Banking and lending, retail and distribution, media and advertising, telecom</div>
+<div><span>Certified</span>Google Cloud Professional Data Engineer · Palantir Foundry</div>
 </div>
 </div></section>
 
