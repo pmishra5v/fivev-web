@@ -1,6 +1,6 @@
 # fivev.io
 
-The FiveV website: senior-led AI strategy, enablement and governance.
+The FiveV website: operator-led AI strategy, enablement and governance.
 Static pages on **Firebase Hosting**, a contact-form **Cloud Function** that emails through the existing Hostinger mailbox, and automatic deploys from GitHub Actions.
 
 ```

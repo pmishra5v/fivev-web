@@ -37,7 +37,7 @@ ORG = {
     "logo": f"{SITE}/brand/fivev-logo-512.png",
     "image": f"{SITE}/og.png",
     "slogan": TAGLINE,
-    "description": ("FiveV is an independent, senior-led AI advisory practice offering AI strategy, implementation planning, partner selection and AI governance. "
+    "description": ("FiveV is an independent, operator-led AI advisory practice offering AI strategy, implementation planning, partner selection and AI governance. "
                     "It helps leadership teams choose where AI pays off, build AI reasoning into the workflows that matter "
                     "and govern it from day one, with people in charge. Engagements are led by an operator who has held the Chief Data & AI Officer seat."),
     "email": "support@fivev.io",
@@ -161,7 +161,7 @@ def footer():
     svc = "".join(f'<a href="/services/{s["slug"]}">{esc(s["name"])}</a>' for s in SERVICES)
     return f"""<footer>
 <div class="foot">
-<div class="col"><a class="brand" href="/" style="color:var(--ink)">{MARK}FiveV</a><p class="tagline">{TAGLINE}</p><p>Independent, senior-led AI advisory. We advise, plan and oversee; your team or a vetted partner builds.</p></div>
+<div class="col"><a class="brand" href="/" style="color:var(--ink)">{MARK}FiveV</a><p class="tagline">{TAGLINE}</p><p>Independent, operator-led AI advisory. We advise, plan and oversee; your team or a vetted partner builds.</p></div>
 <div class="col"><h4>Services</h4>{svc}</div>
 <div class="col"><h4>Company</h4><a href="/track-record">Track record</a><a href="/insights">Insights</a><a href="/scorecard">AI readiness scorecard</a><a href="/contact">Contact</a><a href="/civicreport/sms">CivicReport SMS</a><a href="/privacy">Privacy</a><p>support@fivev.io</p></div>
 </div>
@@ -281,7 +281,7 @@ def home():
     web = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/", "name": "FiveV",
            "publisher": {"@id": f"{SITE}/#org"}}
     page("/", "FiveV | Independent AI strategy, planning and governance advisory",
-         "Put AI reasoning to work in your business, with people in charge. Independent, senior-led AI strategy, planning and governance for leadership teams.",
+         "Put AI reasoning to work in your business, with people in charge. Independent, operator-led AI strategy, planning and governance for leadership teams.",
          body, schema=[web, faq_schema()], priority="1.0")
 
 
@@ -472,7 +472,7 @@ def seo_files():
     arts = "\n".join(f"- [{a['title']}]({SITE}/insights/{a['slug']}): {a['summary']}" for a in ARTICLES)
     llms = f"""# FiveV
 
-> FiveV is an independent, senior-led AI advisory practice offering AI strategy, organised as three practices: AI Strategy, AI Implementation Advisory (implementation planning, partner and platform selection, delivery assurance) and AI Governance & Leadership. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
+> FiveV is an independent, operator-led AI advisory practice offering AI strategy, organised as three practices: AI Strategy, AI Implementation Advisory (implementation planning, partner and platform selection, delivery assurance) and AI Governance & Leadership. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
 
 Headline: "Put AI reasoning to work in your business, with people in charge." What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. On choosing projects, FiveV's view is that most companies should fund three AI projects, not thirty, and it tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
