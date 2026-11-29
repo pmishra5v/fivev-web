@@ -85,7 +85,7 @@ exports.contact = onRequest(
       });
       return res.status(200).json({ ok: true });
     } catch (err) {
-      logger.error("Contact email failed", { message: err.message, code: err.code, responseCode: err.responseCode, response: err.response, command: err.command });
+      logger.error(`Contact email failed: code=${err.code} smtp=${err.responseCode} command=${err.command} reason=${String(err.response || err.message).slice(0, 300)}`);
       return res.status(502).json({ ok: false, error: "We couldn't send your request. Please email support@fivev.io." });
     }
   }
