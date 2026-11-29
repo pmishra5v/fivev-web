@@ -37,8 +37,8 @@ ORG = {
     "image": f"{SITE}/og.png",
     "slogan": TAGLINE,
     "description": ("FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance. "
-                    "It helps leadership teams pick the few AI projects worth funding, put them into production and "
-                    "keep them under control. Engagements are led by an operator who has held the Chief Data & AI Officer seat."),
+                    "It helps leadership teams choose where AI pays off, build AI reasoning into the workflows that matter "
+                    "and govern it from day one, with people in charge. Engagements are led by an operator who has held the Chief Data & AI Officer seat."),
     "email": "support@fivev.io",
     "areaServed": [{"@type": "Country", "name": "United States"}, "Worldwide (remote)"],
     "knowsAbout": ["AI strategy", "AI governance", "AI enablement", "Agentic AI", "Generative AI", "AI readiness",
@@ -59,7 +59,7 @@ def part(name):
 SERVICES = [
     dict(slug="ai-portfolio-workshop", desc="AI Portfolio Workshop: a half-day session where your leadership team tests every AI idea and leaves with the three projects worth funding.", stage="Start", name="AI Portfolio Workshop", short="Half day",
          title="AI Portfolio Workshop: thirty AI ideas in, three funded projects out",
-         lede="Half a day with your leadership team. Every AI idea, pilot and vendor pitch faces four tests, and you leave with the three worth funding and a clear reason for every no.",
+         lede="Most companies should fund three AI projects, not thirty. In half a day, every AI idea, pilot and vendor pitch on your table faces four tests, and your leadership team leaves with the three worth funding and a clear reason for every no.",
          one="Your leadership team narrows every AI idea to the three worth funding.",
          who=["Leadership teams with more AI ideas and pilots than budget", "CEOs who need one agreed AI agenda across the executive team", "Companies about to sign a large AI platform contract"],
          get=["A ranked shortlist of the three AI projects to fund", "A one-page charter per project: problem, fix, owner, 90-day measure, risk tier and stop rule", "A parked list, with the reason each idea waits", "A clear next step for each funded project"],
@@ -248,8 +248,8 @@ def home():
     web = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/", "name": "FiveV",
            "publisher": {"@id": f"{SITE}/#org"}}
     page("/", "FiveV | AI strategy, enablement and governance consulting",
-         "FiveV helps leadership teams pick the few AI projects worth funding, put them into production and govern them. Senior-led AI strategy, enablement and governance.",
-         body, schema=[web, faq_schema()], scripts=("map",), priority="1.0")
+         "Put AI reasoning to work in your business, with people in charge. Senior-led AI strategy, enablement and governance for leadership teams.",
+         body, schema=[web, faq_schema()], priority="1.0")
 
 
 def services_index():
@@ -283,12 +283,16 @@ def service_page(s):
     who = "".join(f"<li>{esc(x)}</li>" for x in s["who"])
     get = "".join(f"<li>{esc(x)}</li>" for x in s["get"])
     facts = "".join(f"<div><span>{esc(k)}</span><b>{esc(v)}</b></div>" for k, v in s["facts"])
-    how = ""
+    secs = []
+    if s["slug"] == "ai-portfolio-workshop":
+        secs.append(f'<div class="wrap">{part("exhibit-map")}</div>')
     if s["how"]:
         h2, visual = s["how"]
         extra = ('<p class="note" style="margin-top:10px">Illustrative counts. Each funded project gets a one-page charter.</p>' if visual == "funnel" else
                  '<p class="std">Aligned with NIST AI RMF, ISO/IEC 42001 and the EU AI Act.</p>' if visual == "ladder" else "")
-        how = f'<section class="band tint"><div class="wrap"><div class="sechead"><h2>{esc(h2)}</h2><p></p></div>{part(visual)}{extra}</div></section>'
+        secs.append(f'<div class="wrap"><div class="sechead"><h2>{esc(h2)}</h2><p></p></div>{part(visual)}{extra}</div>')
+    how = "".join(f'<section class="band{" tint" if k % 2 else ""}">{x}</section>' for k, x in enumerate(secs))
+    rel_tint = " tint" if len(secs) % 2 else ""
     related = [x for x in SERVICES if x["slug"] != s["slug"]][:0]
     same = [x for x in SERVICES if x["slug"] != s["slug"]]
     nxt = "".join(f'<a class="jit" href="/services/{x["slug"]}"><span>{esc(x["name"])}</span><em>{esc(x["short"])}</em></a>' for x in same[:4])
@@ -300,13 +304,14 @@ def service_page(s):
 <div><h2>Who it's for</h2><ul class="ticks">{who}</ul></div>
 <div><h2>What you get</h2><ul class="ticks">{get}</ul></div>
 </div></section>
-{how.replace('band tint','band') if how else ''}
-<section class="band{' tint' if how else ''}"><div class="wrap"><div class="sechead"><h2>Related services</h2><p><a href="/services">All services →</a></p></div><div class="related">{nxt}</div></div></section>
+{how}
+<section class="band{rel_tint}"><div class="wrap"><div class="sechead"><h2>Related services</h2><p><a href="/services">All services →</a></p></div><div class="related">{nxt}</div></div></section>
 {cta_band(f"Talk about {s['name']}", service=s['name'])}"""
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"],
               "description": s["lede"], "provider": {"@id": f"{SITE}/#org"}, "url": f"{SITE}/services/{s['slug']}",
               "areaServed": ORG["areaServed"], "audience": {"@type": "BusinessAudience", "name": "; ".join(s["who"])}}
-    page(f"/services/{s['slug']}", f"{s['name']} | FiveV", s.get("desc") or meta_desc(s["lede"]), body, schema=[ld, svc_ld], priority="0.8")
+    page(f"/services/{s['slug']}", f"{s['name']} | FiveV", s.get("desc") or meta_desc(s["lede"]), body, schema=[ld, svc_ld],
+         scripts=("map",) if s["slug"] == "ai-portfolio-workshop" else (), priority="0.8")
 
 
 def track_record():
@@ -436,7 +441,7 @@ def seo_files():
 
 > FiveV is a senior-led AI advisory practice offering AI strategy, AI enablement and AI governance consulting. It helps leadership teams pick the few AI projects worth funding, put them into production and keep them under control. Tagline: "{TAGLINE}" Every engagement is led by an operator who has held the Chief Data & AI Officer seat, with 20+ years in enterprise data and AI.
 
-Point of view: most companies should fund three AI projects, not thirty. What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. FiveV tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
+Headline: "Put AI reasoning to work in your business, with people in charge." What is new about today's AI is reasoning: it can read context, weigh options and decide the next step, so it can take on judgment-heavy steps in workflows that rule-based automation never could, with people approving exceptions. On choosing projects, FiveV's view is that most companies should fund three AI projects, not thirty, and it tests every AI idea for four things: is it the real problem, would something simpler work, are the data and an owner ready, and can it be controlled and stopped.
 
 Track record (clients unnamed): architected the data platform behind the industry's first addressable advertising system, which enabled a $100M+ revenue opportunity; agentic solutions that build AI reasoning into enterprise workflows, with people and AI agents working as one team, raising operational productivity 40%; an AI-native software delivery framework in which specialised agents take work from product intent to tested release; multi-million-dollar value from M&A data integration. Credentials include the UC Berkeley AI Leadership Accelerator (executive education, 2026), Google Cloud Professional Data Engineer and Palantir Foundry.
 

@@ -284,3 +284,23 @@ main{display:block}
 .links a.free{color:var(--red);font-weight:600}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0}.two,.related,.ilist{grid-template-columns:minmax(0,1fr)}.iitem:nth-child(even){padding-left:0;border-left:0}}
 @media(max-width:600px){.bubble span{display:none}.bubble{padding:14px}.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{border-left:0;padding-left:0}}
+
+/* agentic workflow exhibit */
+.flowx{margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+.flowx .exhead{border-bottom:1px solid var(--rule)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:28px;padding:28px 0 20px;align-items:stretch}
+.fstep{position:relative;background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:6px}
+.fstep::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:16px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.fstep b,.fout b{font-size:16px}
+.fstep p,.fout p{font-size:14px;color:var(--mute)}
+.fi{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.fi svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fsplit{display:flex;flex-direction:column;gap:12px}
+.fout{flex:1;display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--rule);background:var(--bg)}
+.fout.you{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 7%,var(--bg))}
+.fout.you .fi{background:var(--red)}
+.fout.you .fi svg{stroke:#fff}
+.fbase{display:flex;flex-wrap:wrap;gap:8px 24px;padding:14px 0 0;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.fbase span::before{content:"✓ ";color:var(--red);font-weight:700}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.fstep:nth-child(2)::after{display:none}.fsplit{grid-column:1/-1}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.fstep::after{right:auto;left:24px;top:auto;bottom:-17px;transform:rotate(135deg)}.fstep:nth-child(2)::after{display:block}}
