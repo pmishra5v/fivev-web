@@ -23,7 +23,7 @@ document.getElementById('reset').addEventListener('click',()=>{A.fill(-1);render
 render();
 const lf=document.getElementById('leadForm');
 if(lf)lf.addEventListener('submit',e=>{e.preventDefault();const out=document.getElementById('leadOut');
- if(!lf.checkValidity()){out.textContent='Please add your name, work email and company.';return}
+ const bad=fvCheck(lf,[['lnm','name'],['lem','work email'],['lco','company']]);if(bad){out.textContent=bad;return}
  const {tot,dims,low,stage}=state();
  const lines=[`AI readiness scorecard: ${tot}/20 (${stage})`,...dims.map(([d,sc,mx])=>`${d}: ${sc}/${mx}`),`Weakest area: ${low}`,'',...Q.map((q,i)=>`${i+1}. ${q[1]} ${L[A[i]]??'-'}`)];
  const note=lf.querySelector('#lnote').value.trim();if(note)lines.push('',`Note: ${note}`);

@@ -22,6 +22,8 @@ const PRACTICES = new Set([
   "AI Portfolio Workshop", "AI Priorities Sprint", "AI Strategy", "AI Strategy Advisory", "AI Enablement", "AI Implementation Planning", "AI Partner and Platform Selection", "AI Delivery Assurance",
   "AI Governance", "Fractional Chief AI Officer", "AI for the Board", "Not sure yet", "AI scorecard",
 ]);
+const FREE_MAIL = new Set(["gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.uk", "yahoo.co.in", "ymail.com", "rocketmail.com", "hotmail.com", "hotmail.co.uk", "outlook.com", "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me", "protonmail.com", "pm.me", "gmx.com", "gmx.net", "gmx.de", "mail.com", "yandex.com", "yandex.ru", "zoho.com", "zohomail.com", "rediffmail.com", "qq.com", "163.com", "126.com", "tutanota.com", "tuta.io", "hey.com", "fastmail.com", "inbox.com", "web.de", "libero.it", "free.fr", "orange.fr", "btinternet.com", "comcast.net", "verizon.net", "att.net", "sbcglobal.net", "cox.net", "mailinator.com", "guerrillamail.com", "10minutemail.com", "temp-mail.org", "yopmail.com"]);
+const isWorkEmail = (e) => !FREE_MAIL.has(e.split("@").pop().toLowerCase());
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 
 // Small in-memory throttle per instance: at most 5 submissions per IP per 10 minutes.
@@ -55,10 +57,11 @@ exports.contact = onRequest(
     const email = oneLine(b.email, 200);
     const company = oneLine(b.company, 160);
     const practice = PRACTICES.has(b.practice) ? b.practice : "Not sure yet";
-    const message = clean(b.message, 5000);
-    if (!name || !company || !message || !EMAIL_RE.test(email)) {
-      return res.status(400).json({ ok: false, error: "Please fill in your name, a valid work email, company and priority." });
+    const message = clean(b.message, 5000) || "(No priority given.)";
+    if (!name || !company || !EMAIL_RE.test(email)) {
+      return res.status(400).json({ ok: false, error: "Please fill in your name, a valid work email and your company." });
     }
+    if (!isWorkEmail(email)) return res.status(400).json({ ok: false, error: "Please use your work email address. Personal addresses such as Gmail, Yahoo or Outlook.com are not accepted." });
 
     const transport = nodemailer.createTransport({
       host: "smtp.hostinger.com",
